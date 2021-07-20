@@ -16,7 +16,7 @@ public class Experience {
     private boolean scope;
 
     @ManyToOne
-    @JoinColumn(name = "user_email", referencedColumnName = "email")
+    @JoinColumn(name = "user_id", referencedColumnName = "user_id")
     private User user;
 
     public Experience() {

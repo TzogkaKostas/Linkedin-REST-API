@@ -49,6 +49,9 @@ public class UserController {
 
     @PostMapping(value = "/certification")
     public ResponseEntity<String> saveCertification(@RequestBody Certification certification) {
+
+        System.out.println(certification);
+
         if (userServiceImpl.saveCertification(certification) != 1)
             return new ResponseEntity<>("experience already exists", HttpStatus.CONFLICT);
 

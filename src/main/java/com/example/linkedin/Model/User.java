@@ -7,6 +7,9 @@ import java.util.Set;
 @Table(name = "user")
 public class User {
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "user_id")
+    private Integer userId;
     private String email;
     private String password;
     private String name;
@@ -19,7 +22,7 @@ public class User {
     @ManyToMany
     @JoinTable(
             name = "reacted_comments",
-            joinColumns = @JoinColumn(name = "user_email"),
+            joinColumns = @JoinColumn(name = "user_id"),
             inverseJoinColumns = @JoinColumn(name = "comment_id"))
     Set<User> reactedComments;
 
@@ -37,16 +40,61 @@ public class User {
             inverseJoinColumns = @JoinColumn(name = "user_from"))
     Set<User> outgoingRequests;
 
+    @OneToMany(mappedBy="user")
+    private Set<Experience> certifications;
+
+    @OneToMany(mappedBy="user")
+    private Set<Education> education;
+
+    @OneToMany(mappedBy="user")
+    private Set<Experience> experiences;
+
+    public Set<Experience> getCertifications() {
+        return certifications;
+    }
+
+    public void setCertifications(Set<Experience> certifications) {
+        this.certifications = certifications;
+    }
+
+    public Set<Education> getEducation() {
+        return education;
+    }
+
+    public void setEducation(Set<Education> education) {
+        this.education = education;
+    }
+
+    public Set<Experience> getExperiences() {
+        return experiences;
+    }
+
+    public void setExperiences(Set<Experience> experiences) {
+        this.experiences = experiences;
+    }
+
     public User() {
     }
 
-    public User(String email, String password, String name, String surname, String workingPosition, Double workingPlace) {
+    public User(Integer userId, String email, String password, String name, String surname, String workingPosition, Double workingPlace, Set<User> reactedComments, Set<User> incomingRequests, Set<User> outgoingRequests) {
+        this.userId = userId;
         this.email = email;
         this.password = password;
         this.name = name;
         this.surname = surname;
         this.workingPosition = workingPosition;
         this.workingPlace = workingPlace;
+        this.reactedComments = reactedComments;
+        this.incomingRequests = incomingRequests;
+        this.outgoingRequests = outgoingRequests;
+    }
+
+    public Integer getUserId() {
+        return userId;
+    }
+
+    public void setUserId(Integer userId) {
+        this.userId = userId;
     }
 
     public String getEmail() {
@@ -124,7 +172,8 @@ public class User {
     @Override
     public String toString() {
         return "User{" +
-                "email='" + email + '\'' +
+                "userId=" + userId +
+                ", email='" + email + '\'' +
                 ", password='" + password + '\'' +
                 ", name='" + name + '\'' +
                 ", surname='" + surname + '\'' +
@@ -133,6 +182,9 @@ public class User {
                 ", reactedComments=" + reactedComments +
                 ", incomingRequests=" + incomingRequests +
                 ", outgoingRequests=" + outgoingRequests +
+                ", certifications=" + certifications +
+                ", education=" + education +
+                ", experiences=" + experiences +
                 '}';
     }
 }

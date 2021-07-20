@@ -34,7 +34,7 @@ public class UserServiceImpl implements UserService {
     }
 
     public int saveUser(User user) {
-        if (userRepository.findById(user.getEmail()).isPresent())
+        if (userRepository.existsByEmail(user.getEmail()))
             return -1;
 
         user.setPassword(passwordEncoder().encode(user.getPassword()));

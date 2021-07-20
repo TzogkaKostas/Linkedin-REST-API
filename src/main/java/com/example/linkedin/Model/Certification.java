@@ -17,7 +17,7 @@ public class Certification {
     private boolean scope;
 
     @ManyToOne
-    @JoinColumn(name = "user_email", referencedColumnName = "email")
+    @JoinColumn(name = "user_id", referencedColumnName = "user_id")
     private User user;
 
     public Certification() {
@@ -77,5 +77,18 @@ public class Certification {
 
     public void setUser(User user) {
         this.user = user;
+    }
+
+    @Override
+    public String toString() {
+        return "Certification{" +
+                "certificationId=" + certificationId +
+                ", name='" + name + '\'' +
+                ", organization='" + organization + '\'' +
+                ", issueDate='" + issueDate + '\'' +
+                ", expirationDate='" + expirationDate + '\'' +
+                ", scope=" + scope +
+                ", user=" + user +
+                '}';
     }
 }
