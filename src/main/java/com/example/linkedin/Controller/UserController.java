@@ -1,5 +1,9 @@
 package com.example.linkedin.Controller;
 
+import com.example.linkedin.MapStruct.DTO.CertificationDto;
+import com.example.linkedin.MapStruct.DTO.EducationDto;
+import com.example.linkedin.MapStruct.DTO.ExperienceDto;
+import com.example.linkedin.MapStruct.DTO.UserDto;
 import com.example.linkedin.Model.Certification;
 import com.example.linkedin.Model.Education;
 import com.example.linkedin.Model.Experience;
@@ -24,35 +28,35 @@ public class UserController {
     }
 
     @PostMapping(value = "/sign-up")
-    public ResponseEntity<String> signUp(@RequestBody User user) {
-        if (userServiceImpl.saveUser(user) == -1)
+    public ResponseEntity<String> signUp(@RequestBody UserDto userDto) {
+        if (userServiceImpl.saveUser(userDto) == -1)
             return new ResponseEntity<>("email already exists", HttpStatus.CONFLICT);
 
         return ResponseEntity.ok("OK");
     }
 
     @PostMapping(value = "/education")
-    public ResponseEntity<String> createEducation(@RequestBody Education education) {
-        if (userServiceImpl.saveEducation(education) != 1)
+    public ResponseEntity<String> createEducation(@RequestBody EducationDto educationDto) {
+        if (userServiceImpl.saveEducation(educationDto) != 1)
             return new ResponseEntity<>("education already exists", HttpStatus.CONFLICT);
 
         return ResponseEntity.ok("OK");
     }
 
     @PostMapping(value = "/experience")
-    public ResponseEntity<String> saveExperience(@RequestBody Experience experience) {
-        if (userServiceImpl.saveExperience(experience) != 1)
+    public ResponseEntity<String> saveExperience(@RequestBody ExperienceDto experienceDto) {
+        if (userServiceImpl.saveExperience(experienceDto) != 1)
             return new ResponseEntity<>("experience already exists", HttpStatus.CONFLICT);
 
         return ResponseEntity.ok("OK");
     }
 
     @PostMapping(value = "/certification")
-    public ResponseEntity<String> saveCertification(@RequestBody Certification certification) {
+    public ResponseEntity<String> saveCertification(@RequestBody CertificationDto certificationDto) {
 
-        System.out.println(certification);
+        System.out.println(certificationDto);
 
-        if (userServiceImpl.saveCertification(certification) != 1)
+        if (userServiceImpl.saveCertification(certificationDto) != 1)
             return new ResponseEntity<>("experience already exists", HttpStatus.CONFLICT);
 
         return ResponseEntity.ok("OK");

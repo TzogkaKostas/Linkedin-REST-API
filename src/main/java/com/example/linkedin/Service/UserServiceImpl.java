@@ -1,5 +1,10 @@
 package com.example.linkedin.Service;
 
+import com.example.linkedin.MapStruct.DTO.CertificationDto;
+import com.example.linkedin.MapStruct.DTO.EducationDto;
+import com.example.linkedin.MapStruct.DTO.ExperienceDto;
+import com.example.linkedin.MapStruct.DTO.UserDto;
+import com.example.linkedin.MapStruct.Mapper.MapStructMapper;
 import com.example.linkedin.Model.Certification;
 import com.example.linkedin.Model.Education;
 import com.example.linkedin.Model.Experience;
@@ -13,6 +18,8 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import javax.persistence.EntityManager;
+
 @Service
 public class UserServiceImpl implements UserService {
 
@@ -20,20 +27,26 @@ public class UserServiceImpl implements UserService {
     private final EducationRepository educationRepository;
     private final ExperienceRepository experienceRepository;
     private final CertificationRepository certificationRepository;
+    private final EntityManager entityManager;
 
     @Autowired
-    public UserServiceImpl(UserRepository userRepository, EducationRepository educationRepository, ExperienceRepository experienceRepository, CertificationRepository certificationRepository) {
+    public UserServiceImpl(UserRepository userRepository, EducationRepository educationRepository,
+                           ExperienceRepository experienceRepository, CertificationRepository certificationRepository,
+                           EntityManager entityManager) {
         this.userRepository = userRepository;
         this.educationRepository = educationRepository;
         this.experienceRepository = experienceRepository;
         this.certificationRepository = certificationRepository;
+        this.entityManager = entityManager;
     }
 
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
-    public int saveUser(User user) {
+    public int saveUser(UserDto userDto) {
+        User user = MapStructMapper.INSTANCE.userDtoToUser(userDto);
+
         if (userRepository.existsByEmail(user.getEmail()))
             return -1;
 
@@ -43,21 +56,30 @@ public class UserServiceImpl implements UserService {
         return 1;
     }
 
-    public int saveEducation(Education education) {
+    public int saveEducation(EducationDto educationDto) {
+        Education education = MapStructMapper.INSTANCE.educationDtoToEducation(educationDto);
+        User user = entityManager.getReference(User.class, educationDto.getUserId());
+        education.setUser(user);
 
         educationRepository.save(education);
 
         return 1;
     }
 
-    public int saveExperience(Experience experience) {
+    public int saveExperience(ExperienceDto experienceDto) {
+        Experience experience = MapStructMapper.INSTANCE.experienceDtoToExperience(experienceDto);
+        User user = entityManager.getReference(User.class, experienceDto.getUserId());
+        experience.setUser(user);
 
         experienceRepository.save(experience);
 
         return 1;
     }
 
-    public int saveCertification(Certification certification) {
+    public int saveCertification(CertificationDto certificationDto) {
+        Certification certification = MapStructMapper.INSTANCE.certificationDtoToCertification(certificationDto);
+        User user = entityManager.getReference(User.class, certificationDto.getUserId());
+        certification.setUser(user);
 
         certificationRepository.save(certification);
 
