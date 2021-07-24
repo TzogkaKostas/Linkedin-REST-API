@@ -9,7 +9,6 @@ import com.example.linkedin.Model.Education;
 import com.example.linkedin.Model.Experience;
 import com.example.linkedin.Model.User;
 import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
 import org.mapstruct.factory.Mappers;
 
 @Mapper

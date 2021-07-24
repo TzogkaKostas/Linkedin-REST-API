@@ -4,5 +4,6 @@ import com.example.linkedin.Model.User;
 import org.springframework.data.repository.CrudRepository;
 
 public interface UserRepository extends CrudRepository<User, String> {
-    boolean existsByEmail(String email);
+    boolean existsByUsername(String email);
+    User findByUsername(String email);
 }

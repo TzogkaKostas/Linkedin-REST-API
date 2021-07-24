@@ -47,7 +47,7 @@ public class UserServiceImpl implements UserService {
     public int saveUser(UserDto userDto) {
         User user = MapStructMapper.INSTANCE.userDtoToUser(userDto);
 
-        if (userRepository.existsByEmail(user.getEmail()))
+        if (userRepository.existsByUsername(user.getUsername()))
             return -1;
 
         user.setPassword(passwordEncoder().encode(user.getPassword()));

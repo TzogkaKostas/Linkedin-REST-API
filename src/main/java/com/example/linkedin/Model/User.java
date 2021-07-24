@@ -10,7 +10,7 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "user_id")
     private Integer userId;
-    private String email;
+    private String username;
     private String password;
     private String name;
     private String surname;
@@ -76,9 +76,9 @@ public class User {
     public User() {
     }
 
-    public User(Integer userId, String email, String password, String name, String surname, String workingPosition, Double workingPlace, Set<User> reactedComments, Set<User> incomingRequests, Set<User> outgoingRequests) {
+    public User(Integer userId, String username, String password, String name, String surname, String workingPosition, Double workingPlace, Set<User> reactedComments, Set<User> incomingRequests, Set<User> outgoingRequests) {
         this.userId = userId;
-        this.email = email;
+        this.username = username;
         this.password = password;
         this.name = name;
         this.surname = surname;
@@ -97,12 +97,12 @@ public class User {
         this.userId = userId;
     }
 
-    public String getEmail() {
-        return email;
+    public String getUsername() {
+        return username;
     }
 
-    public void setEmail(String email) {
-        this.email = email;
+    public void setUsername(String email) {
+        this.username = email;
     }
 
     public String getPassword() {
@@ -173,7 +173,7 @@ public class User {
     public String toString() {
         return "User{" +
                 "userId=" + userId +
-                ", email='" + email + '\'' +
+                ", email='" + username + '\'' +
                 ", password='" + password + '\'' +
                 ", name='" + name + '\'' +
                 ", surname='" + surname + '\'' +
