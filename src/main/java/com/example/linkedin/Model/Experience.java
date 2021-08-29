@@ -13,7 +13,7 @@ public class Experience {
     private String company;
     private String startDate;
     private String endDate;
-    private boolean scope;
+    private Boolean scope;
 
     @ManyToOne
     @JoinColumn(name = "user_id", referencedColumnName = "user_id")

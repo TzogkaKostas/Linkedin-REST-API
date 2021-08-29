@@ -5,6 +5,7 @@ public class UserDto {
     private String password;
     private String name;
     private String surname;
+    private String phoneNumber;
     private String workingPosition;
     private Double workingPlace;
 
@@ -40,6 +41,14 @@ public class UserDto {
         this.surname = surname;
     }
 
+    public String getPhoneNumber() {
+        return phoneNumber;
+    }
+
+    public void setPhoneNumber(String phoneNumber) {
+        this.phoneNumber = phoneNumber;
+    }
+
     public String getWorkingPosition() {
         return workingPosition;
     }
@@ -63,6 +72,7 @@ public class UserDto {
                 ", password='" + password + '\'' +
                 ", name='" + name + '\'' +
                 ", surname='" + surname + '\'' +
+                ", phoneNumber='" + phoneNumber + '\'' +
                 ", workingPosition='" + workingPosition + '\'' +
                 ", workingPlace=" + workingPlace +
                 '}';

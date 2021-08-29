@@ -1,8 +1,5 @@
 package com.example.linkedin.MapStruct.DTO;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
-
-
 public class CertificationDto {
     private String name;
     private String organization;

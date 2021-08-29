@@ -14,7 +14,7 @@ public class Certification {
     private String issueDate;
     @Column(name = "expiration_date")
     private String expirationDate;
-    private boolean scope;
+    private Boolean scope;
 
     @ManyToOne
     @JoinColumn(name = "user_id", referencedColumnName = "user_id")
@@ -88,7 +88,7 @@ public class Certification {
                 ", issueDate='" + issueDate + '\'' +
                 ", expirationDate='" + expirationDate + '\'' +
                 ", scope=" + scope +
-                ", user=" + user +
+//                ", user=" + user +
                 '}';
     }
 }

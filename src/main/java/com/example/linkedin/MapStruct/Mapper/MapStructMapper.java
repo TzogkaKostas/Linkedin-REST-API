@@ -19,4 +19,8 @@ public interface MapStructMapper {
     Education educationDtoToEducation(EducationDto educationDto);
     Experience experienceDtoToExperience(ExperienceDto experienceDto);
     User userDtoToUser(UserDto userDto);
+
+    CertificationDto certificationToCertificationDto(Certification certification);
+    EducationDto educationToEducationDto(Education education);
+
 }

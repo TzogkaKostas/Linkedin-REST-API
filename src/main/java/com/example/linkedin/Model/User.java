@@ -14,10 +14,13 @@ public class User {
     private String password;
     private String name;
     private String surname;
+    @Column(name = "phone_number")
+    private String phoneNumber;
     @Column(name = "working_position")
     private String workingPosition;
     @Column(name = "working_place")
     private Double workingPlace;
+
 
     @ManyToMany
     @JoinTable(
@@ -76,6 +79,23 @@ public class User {
     public User() {
     }
 
+    public User(Integer userId, String username, String password, String name, String surname, String phoneNumber, String workingPosition, Double workingPlace, Set<User> reactedComments, Set<User> incomingRequests, Set<User> outgoingRequests, Set<Experience> certifications, Set<Education> education, Set<Experience> experiences) {
+        this.userId = userId;
+        this.username = username;
+        this.password = password;
+        this.name = name;
+        this.surname = surname;
+        this.phoneNumber = phoneNumber;
+        this.workingPosition = workingPosition;
+        this.workingPlace = workingPlace;
+        this.reactedComments = reactedComments;
+        this.incomingRequests = incomingRequests;
+        this.outgoingRequests = outgoingRequests;
+        this.certifications = certifications;
+        this.education = education;
+        this.experiences = experiences;
+    }
+
     public User(Integer userId, String username, String password, String name, String surname, String workingPosition, Double workingPlace, Set<User> reactedComments, Set<User> incomingRequests, Set<User> outgoingRequests) {
         this.userId = userId;
         this.username = username;
@@ -129,6 +149,14 @@ public class User {
         this.surname = surname;
     }
 
+    public String getPhoneNumber() {
+        return phoneNumber;
+    }
+
+    public void setPhoneNumber(String phoneNumber) {
+        this.phoneNumber = phoneNumber;
+    }
+
     public String getWorkingPosition() {
         return workingPosition;
     }
@@ -177,6 +205,7 @@ public class User {
                 ", password='" + password + '\'' +
                 ", name='" + name + '\'' +
                 ", surname='" + surname + '\'' +
+                ", phoneNumber='" + phoneNumber + '\'' +
                 ", workingPosition='" + workingPosition + '\'' +
                 ", workingPlace=" + workingPlace +
                 ", reactedComments=" + reactedComments +

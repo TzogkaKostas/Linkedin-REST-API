@@ -19,6 +19,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
+import java.util.Optional;
 
 @Service
 public class UserServiceImpl implements UserService {
@@ -84,6 +85,27 @@ public class UserServiceImpl implements UserService {
         certificationRepository.save(certification);
 
         return 1;
+    }
+
+    public Optional<CertificationDto> getCertification(int id) {
+        Optional<Certification> certification = certificationRepository.findById(id);
+
+        if (!certification.isPresent())
+            return Optional.empty();
+
+        CertificationDto certificationDto = MapStructMapper.INSTANCE.certificationToCertificationDto(certification.get());
+
+        return Optional.of(certificationDto);
+    }
+
+    public Optional<EducationDto> getEducation(int id) {
+        Optional<Education> education = educationRepository.findById(id);
+        if (!education.isPresent())
+            return Optional.empty();
+
+        EducationDto educationDto = MapStructMapper.INSTANCE.educationToEducationDto(education.get());
+
+        return Optional.of(educationDto);
     }
 
 }

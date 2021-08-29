@@ -10,6 +10,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Optional;
+
 @RestController()
 @CrossOrigin
 @RequestMapping(value = "user")
@@ -55,6 +57,16 @@ public class UserController {
             return new ResponseEntity<>("experience already exists", HttpStatus.CONFLICT);
 
         return ResponseEntity.ok("OK");
+    }
+
+    @GetMapping(value = "/certification")
+    public Optional<CertificationDto> getCertification() {
+        return userServiceImpl.getCertification(3);
+    }
+
+    @GetMapping(value = "/education")
+    public Optional<EducationDto> getEducation() {
+        return userServiceImpl.getEducation(1);
     }
 
 }
