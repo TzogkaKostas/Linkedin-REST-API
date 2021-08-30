@@ -11,16 +11,23 @@ import com.example.linkedin.Model.User;
 import org.mapstruct.Mapper;
 import org.mapstruct.factory.Mappers;
 
+import java.util.List;
+
 @Mapper
 public interface MapStructMapper {
     MapStructMapper INSTANCE = Mappers.getMapper( MapStructMapper.class );
 
-    Certification certificationDtoToCertification(CertificationDto certificationDto);
-    Education educationDtoToEducation(EducationDto educationDto);
-    Experience experienceDtoToExperience(ExperienceDto experienceDto);
     User userDtoToUser(UserDto userDto);
 
-    CertificationDto certificationToCertificationDto(Certification certification);
+    Education educationDtoToEducation(EducationDto educationDto);
     EducationDto educationToEducationDto(Education education);
+    List<EducationDto> educationsToEducationsDto(List<Education> certifications);
+
+    Experience experienceDtoToExperience(ExperienceDto experienceDto);
+    List<ExperienceDto> experiencesToExperiencesDto(List<Experience> experiences);
+
+    Certification certificationDtoToCertification(CertificationDto certificationDto);
+    CertificationDto certificationToCertificationDto(Certification certification);
+    List<CertificationDto> certificationsToCertificationsDto(List<Certification> certifications);
 
 }

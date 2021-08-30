@@ -10,6 +10,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.Optional;
 
 @RestController()
@@ -30,6 +31,21 @@ public class UserController {
             return new ResponseEntity<>("username already exists", HttpStatus.CONFLICT);
 
         return ResponseEntity.ok("OK");
+    }
+
+    @GetMapping(value = "/{id}/educations")
+    public List<EducationDto> getEducations(@PathVariable Integer id) {
+        return userServiceImpl.getEducations(id);
+    }
+
+    @GetMapping(value = "/{id}/experiences")
+    public List<ExperienceDto> getExperiences(@PathVariable Integer id) {
+        return userServiceImpl.getExperiences(id);
+    }
+
+    @GetMapping(value = "/{id}/certifications")
+    public List<CertificationDto> getCertifications(@PathVariable Integer id) {
+        return userServiceImpl.getCertifications(id);
     }
 
     @PostMapping(value = "/education")
@@ -59,14 +75,25 @@ public class UserController {
         return ResponseEntity.ok("OK");
     }
 
-    @GetMapping(value = "/certification")
-    public Optional<CertificationDto> getCertification() {
+
+
+
+
+
+    @GetMapping(value = "/certification_test")
+    public Optional<CertificationDto> getCertification_test() {
         return userServiceImpl.getCertification(3);
     }
 
-    @GetMapping(value = "/education")
-    public Optional<EducationDto> getEducation() {
-        return userServiceImpl.getEducation(1);
+    @GetMapping(value = "/certification/{id}")
+    public Optional<CertificationDto> getCertification(@PathVariable Integer id) {
+        return userServiceImpl.getCertification(id);
+    }
+
+    @GetMapping(value = "/education/{id}")
+    public Optional<EducationDto> getEducation(@PathVariable Integer id)
+    {
+        return userServiceImpl.getEducation(id);
     }
 
 }

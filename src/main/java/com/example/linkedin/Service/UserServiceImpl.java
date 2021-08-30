@@ -19,6 +19,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
+import java.util.Collections;
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -56,6 +58,43 @@ public class UserServiceImpl implements UserService {
 
         return 1;
     }
+
+    public List<EducationDto> getEducations(int id) {
+        List<Education> educations = educationRepository.findByUserUserId(id);
+
+        if (!educations.isEmpty())
+            return Collections.emptyList();
+
+        return MapStructMapper.INSTANCE.educationsToEducationsDto(educations);
+    }
+
+    public List<ExperienceDto> getExperiences(int id) {
+        List<Experience> experiences = experienceRepository.findByUserUserId(id);
+
+        if (!experiences.isEmpty())
+            return Collections.emptyList();
+
+        return MapStructMapper.INSTANCE.experiencesToExperiencesDto(experiences);
+    }
+
+    public List<CertificationDto> getCertifications(int id) {
+        List<Certification> certifications = certificationRepository.findByUserUserId(id);
+
+        if (!certifications.isEmpty())
+            return Collections.emptyList();
+
+        return MapStructMapper.INSTANCE.certificationsToCertificationsDto(certifications);
+    }
+
+
+
+
+
+
+
+
+
+
 
     public int saveEducation(EducationDto educationDto) {
         Education education = MapStructMapper.INSTANCE.educationDtoToEducation(educationDto);
