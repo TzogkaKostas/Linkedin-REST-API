@@ -50,6 +50,9 @@ public class UserController {
 
     @PostMapping(value = "/education")
     public ResponseEntity<String> createEducation(@RequestBody EducationDto educationDto) {
+        if (educationDto.getUserId() == null)
+            return new ResponseEntity<>("User id is required", HttpStatus.BAD_REQUEST);
+
         if (userServiceImpl.saveEducation(educationDto) != 1)
             return new ResponseEntity<>("education already exists", HttpStatus.CONFLICT);
 
@@ -58,6 +61,9 @@ public class UserController {
 
     @PostMapping(value = "/experience")
     public ResponseEntity<String> saveExperience(@RequestBody ExperienceDto experienceDto) {
+        if (experienceDto.getUserId() == null)
+            return new ResponseEntity<>("User id is required", HttpStatus.BAD_REQUEST);
+
         if (userServiceImpl.saveExperience(experienceDto) != 1)
             return new ResponseEntity<>("experience already exists", HttpStatus.CONFLICT);
 
@@ -66,8 +72,8 @@ public class UserController {
 
     @PostMapping(value = "/certification")
     public ResponseEntity<String> saveCertification(@RequestBody CertificationDto certificationDto) {
-
-        System.out.println(certificationDto);
+        if (certificationDto.getUserId() == null)
+            return new ResponseEntity<>("User id is required", HttpStatus.BAD_REQUEST);
 
         if (userServiceImpl.saveCertification(certificationDto) != 1)
             return new ResponseEntity<>("experience already exists", HttpStatus.CONFLICT);

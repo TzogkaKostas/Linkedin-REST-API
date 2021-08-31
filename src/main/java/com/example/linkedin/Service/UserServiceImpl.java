@@ -59,28 +59,31 @@ public class UserServiceImpl implements UserService {
         return 1;
     }
 
-    public List<EducationDto> getEducations(int id) {
+    public List<EducationDto> getEducations(Integer id) {
         List<Education> educations = educationRepository.findByUserUserId(id);
 
-        if (!educations.isEmpty())
+        if (educations.isEmpty())
             return Collections.emptyList();
 
         return MapStructMapper.INSTANCE.educationsToEducationsDto(educations);
     }
 
-    public List<ExperienceDto> getExperiences(int id) {
+    public List<ExperienceDto> getExperiences(Integer id) {
         List<Experience> experiences = experienceRepository.findByUserUserId(id);
 
-        if (!experiences.isEmpty())
+        if (experiences.isEmpty())
             return Collections.emptyList();
 
         return MapStructMapper.INSTANCE.experiencesToExperiencesDto(experiences);
     }
 
-    public List<CertificationDto> getCertifications(int id) {
+    public List<CertificationDto> getCertifications(Integer id) {
+
+        System.out.println(id);
+
         List<Certification> certifications = certificationRepository.findByUserUserId(id);
 
-        if (!certifications.isEmpty())
+        if (certifications.isEmpty())
             return Collections.emptyList();
 
         return MapStructMapper.INSTANCE.certificationsToCertificationsDto(certifications);
@@ -126,7 +129,7 @@ public class UserServiceImpl implements UserService {
         return 1;
     }
 
-    public Optional<CertificationDto> getCertification(int id) {
+    public Optional<CertificationDto> getCertification(Integer id) {
         Optional<Certification> certification = certificationRepository.findById(id);
 
         if (!certification.isPresent())
@@ -137,7 +140,7 @@ public class UserServiceImpl implements UserService {
         return Optional.of(certificationDto);
     }
 
-    public Optional<EducationDto> getEducation(int id) {
+    public Optional<EducationDto> getEducation(Integer id) {
         Optional<Education> education = educationRepository.findById(id);
         if (!education.isPresent())
             return Optional.empty();
