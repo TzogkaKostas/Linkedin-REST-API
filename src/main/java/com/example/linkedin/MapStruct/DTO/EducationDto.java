@@ -1,6 +1,7 @@
 package com.example.linkedin.MapStruct.DTO;
 
 public class EducationDto {
+    private Integer educationId;
     private String school;
     private String degree;
     private String field;
@@ -8,6 +9,14 @@ public class EducationDto {
     private String endDate;
     private boolean scope;
     private Integer userId;
+
+    public Integer getEducationId() {
+        return educationId;
+    }
+
+    public void setEducationId(Integer educationId) {
+        this.educationId = educationId;
+    }
 
     public String getSchool() {
         return school;
@@ -68,7 +77,8 @@ public class EducationDto {
     @Override
     public String toString() {
         return "EducationDto{" +
-                "school='" + school + '\'' +
+                "educationId=" + educationId +
+                ", school='" + school + '\'' +
                 ", degree='" + degree + '\'' +
                 ", field='" + field + '\'' +
                 ", startDate='" + startDate + '\'' +

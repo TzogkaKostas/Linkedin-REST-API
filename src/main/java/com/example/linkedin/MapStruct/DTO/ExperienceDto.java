@@ -1,12 +1,21 @@
 package com.example.linkedin.MapStruct.DTO;
 
 public class ExperienceDto {
+    private Integer experienceId;
     private String title;
     private String company;
     private String startDate;
     private String endDate;
     private boolean scope;
     private Integer userId;
+
+    public Integer getExperienceId() {
+        return experienceId;
+    }
+
+    public void setExperienceId(Integer experienceId) {
+        this.experienceId = experienceId;
+    }
 
     public String getTitle() {
         return title;
@@ -59,7 +68,8 @@ public class ExperienceDto {
     @Override
     public String toString() {
         return "ExperienceDto{" +
-                "title='" + title + '\'' +
+                "experienceId=" + experienceId +
+                ", title='" + title + '\'' +
                 ", company='" + company + '\'' +
                 ", startDate='" + startDate + '\'' +
                 ", endDate='" + endDate + '\'' +

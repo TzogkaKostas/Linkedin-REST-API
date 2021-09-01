@@ -89,16 +89,6 @@ public class UserServiceImpl implements UserService {
         return MapStructMapper.INSTANCE.certificationsToCertificationsDto(certifications);
     }
 
-
-
-
-
-
-
-
-
-
-
     public int saveEducation(EducationDto educationDto) {
         Education education = MapStructMapper.INSTANCE.educationDtoToEducation(educationDto);
         User user = entityManager.getReference(User.class, educationDto.getUserId());
@@ -128,6 +118,51 @@ public class UserServiceImpl implements UserService {
 
         return 1;
     }
+
+    public int updateEducation(EducationDto educationDto)  {
+        Optional<Education> education = educationRepository.findById(educationDto.getEducationId());
+
+        if (!education.isPresent())
+            return -1;
+
+        MapStructMapper.INSTANCE.updateFromEducationDto(educationDto, education.get());
+
+        educationRepository.save(education.get());
+
+        return 1;
+    }
+
+    public int updateExperience(ExperienceDto experienceDto)  {
+        Optional<Experience> experience = experienceRepository.findById(experienceDto.getExperienceId());
+
+        if (!experience.isPresent())
+            return -1;
+
+        MapStructMapper.INSTANCE.updateFromExperienceDto(experienceDto, experience.get());
+
+        experienceRepository.save(experience.get());
+
+        return 1;
+    }
+
+    public int updateCertification(CertificationDto certificationDto) {
+        Optional<Certification> certification = certificationRepository.findById(certificationDto.getCertificationId());
+
+        if (!certification.isPresent())
+            return -1;
+
+        MapStructMapper.INSTANCE.updateFromCertificationDto(certificationDto, certification.get());
+
+        certificationRepository.save(certification.get());
+
+        return 1;
+    }
+
+
+
+
+
+
 
     public Optional<CertificationDto> getCertification(Integer id) {
         Optional<Certification> certification = certificationRepository.findById(id);

@@ -40,6 +40,7 @@ public class UserController {
 
     @GetMapping(value = "/{id}/experiences")
     public List<ExperienceDto> getExperiences(@PathVariable Integer id) {
+
         return userServiceImpl.getExperiences(id);
     }
 
@@ -76,7 +77,40 @@ public class UserController {
             return new ResponseEntity<>("User id is required", HttpStatus.BAD_REQUEST);
 
         if (userServiceImpl.saveCertification(certificationDto) != 1)
-            return new ResponseEntity<>("experience already exists", HttpStatus.CONFLICT);
+            return new ResponseEntity<>("certification already exists", HttpStatus.CONFLICT);
+
+        return ResponseEntity.ok("OK");
+    }
+
+    @PatchMapping(value = "/education")
+    public ResponseEntity<String> updateEducation(@RequestBody EducationDto educationDto) {
+        if (educationDto.getEducationId() == null)
+            return new ResponseEntity<>("education id is required", HttpStatus.BAD_REQUEST);
+
+        if (userServiceImpl.updateEducation(educationDto) != 1)
+            return new ResponseEntity<>("experience not found", HttpStatus.NOT_FOUND);
+
+        return ResponseEntity.ok("OK");
+    }
+
+    @PatchMapping(value = "/experience")
+    public ResponseEntity<String> updateExperience(@RequestBody ExperienceDto experienceDto) {
+        if (experienceDto.getExperienceId() == null)
+            return new ResponseEntity<>("experience id is required", HttpStatus.BAD_REQUEST);
+
+        if (userServiceImpl.updateExperience(experienceDto) != 1)
+            return new ResponseEntity<>("experience not found", HttpStatus.NOT_FOUND);
+
+        return ResponseEntity.ok("OK");
+    }
+
+    @PatchMapping(value = "/certification")
+    public ResponseEntity<String> updateCertification(@RequestBody CertificationDto certificationDto) {
+        if (certificationDto.getCertificationId() == null)
+            return new ResponseEntity<>("Certification id is required", HttpStatus.BAD_REQUEST);
+
+        if (userServiceImpl.updateCertification(certificationDto) != 1)
+            return new ResponseEntity<>("certification not found", HttpStatus.NOT_FOUND);
 
         return ResponseEntity.ok("OK");
     }

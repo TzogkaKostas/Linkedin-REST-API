@@ -8,12 +8,12 @@ import com.example.linkedin.Model.Certification;
 import com.example.linkedin.Model.Education;
 import com.example.linkedin.Model.Experience;
 import com.example.linkedin.Model.User;
-import org.mapstruct.Mapper;
+import org.mapstruct.*;
 import org.mapstruct.factory.Mappers;
 
 import java.util.List;
 
-@Mapper
+@Mapper(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
 public interface MapStructMapper {
     MapStructMapper INSTANCE = Mappers.getMapper( MapStructMapper.class );
 
@@ -22,12 +22,14 @@ public interface MapStructMapper {
     Education educationDtoToEducation(EducationDto educationDto);
     EducationDto educationToEducationDto(Education education);
     List<EducationDto> educationsToEducationsDto(List<Education> certifications);
+    void updateFromEducationDto(EducationDto educationDto, @MappingTarget Education education);
 
     Experience experienceDtoToExperience(ExperienceDto experienceDto);
     List<ExperienceDto> experiencesToExperiencesDto(List<Experience> experiences);
+    void updateFromExperienceDto(ExperienceDto experienceDto, @MappingTarget Experience experience);
 
     Certification certificationDtoToCertification(CertificationDto certificationDto);
     CertificationDto certificationToCertificationDto(Certification certification);
     List<CertificationDto> certificationsToCertificationsDto(List<Certification> certifications);
-
+    void updateFromCertificationDto(CertificationDto certificationDto, @MappingTarget Certification certification);
 }

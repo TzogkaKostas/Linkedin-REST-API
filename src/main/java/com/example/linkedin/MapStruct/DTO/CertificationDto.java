@@ -1,6 +1,7 @@
 package com.example.linkedin.MapStruct.DTO;
 
 public class CertificationDto {
+    private Integer certificationId;
     private String name;
     private String organization;
     private String issueDate;
@@ -16,6 +17,14 @@ public class CertificationDto {
         this.expirationDate = expirationDate;
         this.scope = scope;
         this.userId = userId;
+    }
+
+    public Integer getCertificationId() {
+        return certificationId;
+    }
+
+    public void setCertificationId(Integer certificationId) {
+        this.certificationId = certificationId;
     }
 
     public String getName() {
@@ -69,7 +78,8 @@ public class CertificationDto {
     @Override
     public String toString() {
         return "CertificationDto{" +
-                "name='" + name + '\'' +
+                "certificationId=" + certificationId +
+                ", name='" + name + '\'' +
                 ", organization='" + organization + '\'' +
                 ", issueDate='" + issueDate + '\'' +
                 ", expirationDate='" + expirationDate + '\'' +
