@@ -1,13 +1,7 @@
 package com.example.linkedin.MapStruct.Mapper;
 
-import com.example.linkedin.MapStruct.DTO.CertificationDto;
-import com.example.linkedin.MapStruct.DTO.EducationDto;
-import com.example.linkedin.MapStruct.DTO.ExperienceDto;
-import com.example.linkedin.MapStruct.DTO.UserDto;
-import com.example.linkedin.Model.Certification;
-import com.example.linkedin.Model.Education;
-import com.example.linkedin.Model.Experience;
-import com.example.linkedin.Model.User;
+import com.example.linkedin.MapStruct.DTO.*;
+import com.example.linkedin.Model.*;
 import org.mapstruct.*;
 import org.mapstruct.factory.Mappers;
 
@@ -18,6 +12,8 @@ public interface MapStructMapper {
     MapStructMapper INSTANCE = Mappers.getMapper( MapStructMapper.class );
 
     User userDtoToUser(UserDto userDto);
+    UserDto userToUserDto(User user);
+    void updateFromUserDto(UserDto userDto, @MappingTarget User user);
 
     Education educationDtoToEducation(EducationDto educationDto);
     EducationDto educationToEducationDto(Education education);
@@ -32,4 +28,14 @@ public interface MapStructMapper {
     CertificationDto certificationToCertificationDto(Certification certification);
     List<CertificationDto> certificationsToCertificationsDto(List<Certification> certifications);
     void updateFromCertificationDto(CertificationDto certificationDto, @MappingTarget Certification certification);
+
+    Chat chatDtoToChat(ChatDto chatDto);
+    @Mapping(target = "userIdA", source = "chat.userA.userId")
+    @Mapping(target = "userIdB", source = "chat.userB.userId")
+    ChatDto chatToChatDto(Chat chat);
+    List<ChatDto> chatsToChatsDto(List<Chat> chats);
+
+    Message messageDtoToMessage(MessageDto messageDto);
+    List<MessageDto> messagesToMessagesDto(List<Message> messages);
+
 }

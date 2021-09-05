@@ -1,6 +1,7 @@
 package com.example.linkedin.MapStruct.DTO;
 
 public class UserDto {
+    private Integer userId;
     private String username;
     private String password;
     private String name;
@@ -8,6 +9,14 @@ public class UserDto {
     private String phoneNumber;
     private String workingPosition;
     private Double workingPlace;
+
+    public Integer getUserId() {
+        return userId;
+    }
+
+    public void setUserId(Integer userId) {
+        this.userId = userId;
+    }
 
     public String getUsername() {
         return username;
@@ -68,7 +77,8 @@ public class UserDto {
     @Override
     public String toString() {
         return "UserDto{" +
-                ", email='" + username + '\'' +
+                "id=" + userId +
+                ", username='" + username + '\'' +
                 ", password='" + password + '\'' +
                 ", name='" + name + '\'' +
                 ", surname='" + surname + '\'' +

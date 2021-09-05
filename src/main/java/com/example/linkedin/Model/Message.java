@@ -22,6 +22,10 @@ public class Message {
     @JoinColumn(name = "user_receiver")
     private User userReceiver;
 
+    @OneToOne
+    @JoinColumn(name = "chat_id")
+    private Chat chat;
+
     public Message() {
     }
 
@@ -63,5 +67,13 @@ public class Message {
 
     public void setUserReceiver(User userReceiver) {
         this.userReceiver = userReceiver;
+    }
+
+    public Chat getChat() {
+        return chat;
+    }
+
+    public void setChat(Chat chat) {
+        this.chat = chat;
     }
 }

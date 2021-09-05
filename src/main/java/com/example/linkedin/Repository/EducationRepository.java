@@ -7,5 +7,5 @@ import org.springframework.data.repository.CrudRepository;
 import java.util.List;
 
 public interface EducationRepository extends CrudRepository<Education, Integer> {
-    List<Education> findByUserUserId(int userId);
+    List<Education> findByUserUserId(Integer userId);
 }

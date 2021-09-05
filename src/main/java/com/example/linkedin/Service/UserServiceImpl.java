@@ -59,8 +59,8 @@ public class UserServiceImpl implements UserService {
         return 1;
     }
 
-    public List<EducationDto> getEducations(Integer id) {
-        List<Education> educations = educationRepository.findByUserUserId(id);
+    public List<EducationDto> getEducations(Integer userId) {
+        List<Education> educations = educationRepository.findByUserUserId(userId);
 
         if (educations.isEmpty())
             return Collections.emptyList();
@@ -68,8 +68,8 @@ public class UserServiceImpl implements UserService {
         return MapStructMapper.INSTANCE.educationsToEducationsDto(educations);
     }
 
-    public List<ExperienceDto> getExperiences(Integer id) {
-        List<Experience> experiences = experienceRepository.findByUserUserId(id);
+    public List<ExperienceDto> getExperiences(Integer userId) {
+        List<Experience> experiences = experienceRepository.findByUserUserId(userId);
 
         if (experiences.isEmpty())
             return Collections.emptyList();
@@ -77,11 +77,8 @@ public class UserServiceImpl implements UserService {
         return MapStructMapper.INSTANCE.experiencesToExperiencesDto(experiences);
     }
 
-    public List<CertificationDto> getCertifications(Integer id) {
-
-        System.out.println(id);
-
-        List<Certification> certifications = certificationRepository.findByUserUserId(id);
+    public List<CertificationDto> getCertifications(Integer userId) {
+        List<Certification> certifications = certificationRepository.findByUserUserId(userId);
 
         if (certifications.isEmpty())
             return Collections.emptyList();
@@ -158,6 +155,32 @@ public class UserServiceImpl implements UserService {
         return 1;
     }
 
+    public Optional<UserDto> getUser(Integer userId) {
+        Optional<User> user = userRepository.findById(userId);
+
+        if (!user.isPresent())
+            return Optional.empty();
+
+        UserDto userDto = MapStructMapper.INSTANCE.userToUserDto(user.get());
+
+        return Optional.of(userDto);
+    }
+
+    public int updateUser(UserDto userDto) {
+        Optional<User> user = userRepository.findById(userDto.getUserId());
+
+        if (!user.isPresent())
+            return -1;
+
+        if (userDto.getPassword() != null)
+            userDto.setPassword(passwordEncoder().encode(userDto.getPassword()));
+
+            MapStructMapper.INSTANCE.updateFromUserDto(userDto, user.get());
+
+        userRepository.save(user.get());
+
+        return 1;
+    }
 
 
 

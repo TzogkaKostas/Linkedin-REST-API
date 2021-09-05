@@ -33,26 +33,25 @@ public class UserController {
         return ResponseEntity.ok("OK");
     }
 
-    @GetMapping(value = "/{id}/educations")
-    public List<EducationDto> getEducations(@PathVariable Integer id) {
-        return userServiceImpl.getEducations(id);
+    @GetMapping(value = "/{userId}/educations")
+    public List<EducationDto> getEducations(@PathVariable Integer userId) {
+        return userServiceImpl.getEducations(userId);
     }
 
-    @GetMapping(value = "/{id}/experiences")
-    public List<ExperienceDto> getExperiences(@PathVariable Integer id) {
-
-        return userServiceImpl.getExperiences(id);
+    @GetMapping(value = "/{userId}/experiences")
+    public List<ExperienceDto> getExperiences(@PathVariable Integer userId) {
+        return userServiceImpl.getExperiences(userId);
     }
 
-    @GetMapping(value = "/{id}/certifications")
-    public List<CertificationDto> getCertifications(@PathVariable Integer id) {
-        return userServiceImpl.getCertifications(id);
+    @GetMapping(value = "/{userId}/certifications")
+    public List<CertificationDto> getCertifications(@PathVariable Integer userId) {
+        return userServiceImpl.getCertifications(userId);
     }
 
     @PostMapping(value = "/education")
-    public ResponseEntity<String> createEducation(@RequestBody EducationDto educationDto) {
+    public ResponseEntity<String> saveEducation(@RequestBody EducationDto educationDto) {
         if (educationDto.getUserId() == null)
-            return new ResponseEntity<>("User id is required", HttpStatus.BAD_REQUEST);
+            return new ResponseEntity<>("userId is required", HttpStatus.BAD_REQUEST);
 
         if (userServiceImpl.saveEducation(educationDto) != 1)
             return new ResponseEntity<>("education already exists", HttpStatus.CONFLICT);
@@ -63,7 +62,7 @@ public class UserController {
     @PostMapping(value = "/experience")
     public ResponseEntity<String> saveExperience(@RequestBody ExperienceDto experienceDto) {
         if (experienceDto.getUserId() == null)
-            return new ResponseEntity<>("User id is required", HttpStatus.BAD_REQUEST);
+            return new ResponseEntity<>("userId is required", HttpStatus.BAD_REQUEST);
 
         if (userServiceImpl.saveExperience(experienceDto) != 1)
             return new ResponseEntity<>("experience already exists", HttpStatus.CONFLICT);
@@ -74,7 +73,7 @@ public class UserController {
     @PostMapping(value = "/certification")
     public ResponseEntity<String> saveCertification(@RequestBody CertificationDto certificationDto) {
         if (certificationDto.getUserId() == null)
-            return new ResponseEntity<>("User id is required", HttpStatus.BAD_REQUEST);
+            return new ResponseEntity<>("userId is required", HttpStatus.BAD_REQUEST);
 
         if (userServiceImpl.saveCertification(certificationDto) != 1)
             return new ResponseEntity<>("certification already exists", HttpStatus.CONFLICT);
@@ -85,7 +84,7 @@ public class UserController {
     @PatchMapping(value = "/education")
     public ResponseEntity<String> updateEducation(@RequestBody EducationDto educationDto) {
         if (educationDto.getEducationId() == null)
-            return new ResponseEntity<>("education id is required", HttpStatus.BAD_REQUEST);
+            return new ResponseEntity<>("educationId is required", HttpStatus.BAD_REQUEST);
 
         if (userServiceImpl.updateEducation(educationDto) != 1)
             return new ResponseEntity<>("experience not found", HttpStatus.NOT_FOUND);
@@ -96,7 +95,7 @@ public class UserController {
     @PatchMapping(value = "/experience")
     public ResponseEntity<String> updateExperience(@RequestBody ExperienceDto experienceDto) {
         if (experienceDto.getExperienceId() == null)
-            return new ResponseEntity<>("experience id is required", HttpStatus.BAD_REQUEST);
+            return new ResponseEntity<>("experienceId is required", HttpStatus.BAD_REQUEST);
 
         if (userServiceImpl.updateExperience(experienceDto) != 1)
             return new ResponseEntity<>("experience not found", HttpStatus.NOT_FOUND);
@@ -107,7 +106,7 @@ public class UserController {
     @PatchMapping(value = "/certification")
     public ResponseEntity<String> updateCertification(@RequestBody CertificationDto certificationDto) {
         if (certificationDto.getCertificationId() == null)
-            return new ResponseEntity<>("Certification id is required", HttpStatus.BAD_REQUEST);
+            return new ResponseEntity<>("certificationId is required", HttpStatus.BAD_REQUEST);
 
         if (userServiceImpl.updateCertification(certificationDto) != 1)
             return new ResponseEntity<>("certification not found", HttpStatus.NOT_FOUND);
@@ -115,6 +114,21 @@ public class UserController {
         return ResponseEntity.ok("OK");
     }
 
+    @GetMapping(value = "/{userId}")
+    public Optional<UserDto> getUser(@PathVariable Integer userId) {
+        return userServiceImpl.getUser(userId);
+    }
+
+    @PatchMapping(value = {"", "/"})
+    public ResponseEntity<String> updateUser(@RequestBody UserDto userDto) {
+        if (userDto.getUserId() == null)
+            return new ResponseEntity<>("userId is required", HttpStatus.BAD_REQUEST);
+
+        if (userServiceImpl.updateUser(userDto) != 1)
+            return new ResponseEntity<>("user not found", HttpStatus.NOT_FOUND);
+
+        return ResponseEntity.ok("OK");
+    }
 
 
 
