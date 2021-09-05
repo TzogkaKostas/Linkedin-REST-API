@@ -49,6 +49,13 @@ public class User {
             inverseJoinColumns = @JoinColumn(name = "user_b"))
     Set<User> connections;
 
+    @ManyToMany
+    @JoinTable(
+            name = "applications",
+            joinColumns = @JoinColumn(name = "user_id"),
+            inverseJoinColumns = @JoinColumn(name = "job_id"))
+    Set<Job> applications;
+
     @OneToMany(mappedBy="user")
     private Set<Experience> certifications;
 
@@ -88,6 +95,18 @@ public class User {
 
     public void setConnections(Set<User> connections) {
         this.connections = connections;
+    }
+
+    public Set<Job> getApplications() {
+        return applications;
+    }
+
+    public void setApplications(Set<Job> jobApplications) {
+        this.applications = jobApplications;
+    }
+
+    public void insertApplication(Job job) {
+        this.applications.add(job);
     }
 
     public User() {

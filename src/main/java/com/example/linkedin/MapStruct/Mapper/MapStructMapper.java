@@ -41,4 +41,8 @@ public interface MapStructMapper {
     Message messageDtoToMessage(MessageDto messageDto);
     List<MessageDto> messagesToMessagesDto(List<Message> messages);
 
+    Job jobDtoToJob(JobDto jobDto);
+    List<JobDto> jobsToJobsDto(List<Job> jobs);
+
+
 }

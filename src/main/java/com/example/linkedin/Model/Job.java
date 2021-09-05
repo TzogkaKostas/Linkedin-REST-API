@@ -1,6 +1,7 @@
 package com.example.linkedin.Model;
 
 import javax.persistence.*;
+import java.util.Set;
 
 @Entity
 @Table(name = "job")
@@ -19,6 +20,13 @@ public class Job {
     @OneToOne
     @JoinColumn(name = "user_creator")
     private User userCreator;
+
+    @ManyToMany
+    @JoinTable(
+            name = "applications",
+            joinColumns = @JoinColumn(name = "job_id"),
+            inverseJoinColumns = @JoinColumn(name = "user_id"))
+    Set<User> applications;
 
     public Job() {
     }
@@ -77,5 +85,17 @@ public class Job {
 
     public void setUserCreator(User userCreator) {
         this.userCreator = userCreator;
+    }
+
+    public Set<User> getApplications() {
+        return applications;
+    }
+
+    public void setApplications(Set<User> jobApplications) {
+        this.applications = jobApplications;
+    }
+
+    public void insertUser(User user) {
+        this.applications.add(user);
     }
 }

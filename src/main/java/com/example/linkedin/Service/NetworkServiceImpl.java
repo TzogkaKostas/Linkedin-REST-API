@@ -77,8 +77,10 @@ public class NetworkServiceImpl implements NetworkService {
             return -1;
 
         userA.get().insertConnection(userB.get());
+        userB.get().insertConnection(userA.get());
 
         userRepository.save(userA.get());
+        userRepository.save(userB.get());
 
         deleteRequest(new RequestDto(connectionDto.getUserB(), connectionDto.getUserA()));
 
