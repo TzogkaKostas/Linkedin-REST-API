@@ -23,10 +23,10 @@ public class User {
 
     @ManyToMany
     @JoinTable(
-            name = "reacted_comments",
+            name = "reacted_posts",
             joinColumns = @JoinColumn(name = "user_id"),
-            inverseJoinColumns = @JoinColumn(name = "comment_id"))
-    Set<User> reactedComments;
+            inverseJoinColumns = @JoinColumn(name = "post_id"))
+    Set<Post> reactedPosts;
 
     @ManyToMany
     @JoinTable(
@@ -112,7 +112,7 @@ public class User {
     public User() {
     }
 
-    public User(Integer userId, String username, String password, String name, String surname, String phoneNumber, String workingPosition, Double workingPlace, Set<User> reactedComments, Set<User> incomingRequests, Set<User> outgoingRequests, Set<Experience> certifications, Set<Education> education, Set<Experience> experiences) {
+    public User(Integer userId, String username, String password, String name, String surname, String phoneNumber, String workingPosition, Double workingPlace, Set<Post> reactedPosts, Set<User> incomingRequests, Set<User> outgoingRequests, Set<Experience> certifications, Set<Education> education, Set<Experience> experiences) {
         this.userId = userId;
         this.username = username;
         this.password = password;
@@ -121,7 +121,7 @@ public class User {
         this.phoneNumber = phoneNumber;
         this.workingPosition = workingPosition;
         this.workingPlace = workingPlace;
-        this.reactedComments = reactedComments;
+        this.reactedPosts = reactedPosts;
         this.incomingRequests = incomingRequests;
         this.outgoingRequests = outgoingRequests;
         this.certifications = certifications;
@@ -129,7 +129,7 @@ public class User {
         this.experiences = experiences;
     }
 
-    public User(Integer userId, String username, String password, String name, String surname, String workingPosition, Double workingPlace, Set<User> reactedComments, Set<User> incomingRequests, Set<User> outgoingRequests) {
+    public User(Integer userId, String username, String password, String name, String surname, String workingPosition, Double workingPlace, Set<Post> reactedPosts, Set<User> incomingRequests, Set<User> outgoingRequests) {
         this.userId = userId;
         this.username = username;
         this.password = password;
@@ -137,7 +137,7 @@ public class User {
         this.surname = surname;
         this.workingPosition = workingPosition;
         this.workingPlace = workingPlace;
-        this.reactedComments = reactedComments;
+        this.reactedPosts = reactedPosts;
         this.incomingRequests = incomingRequests;
         this.outgoingRequests = outgoingRequests;
     }
@@ -206,12 +206,12 @@ public class User {
         this.workingPlace = workingPlace;
     }
 
-    public Set<User> getReactedComments() {
-        return reactedComments;
+    public Set<Post> getReactedPosts() {
+        return reactedPosts;
     }
 
-    public void setReactedComments(Set<User> reactedComments) {
-        this.reactedComments = reactedComments;
+    public void setReactedPosts(Set<Post> reactedComments) {
+        this.reactedPosts = reactedComments;
     }
 
     public Set<User> getIncomingRequests() {
@@ -260,7 +260,7 @@ public class User {
                 ", phoneNumber='" + phoneNumber + '\'' +
                 ", workingPosition='" + workingPosition + '\'' +
                 ", workingPlace=" + workingPlace +
-                ", reactedComments=" + reactedComments +
+                ", reactedComments=" + reactedPosts +
                 ", incomingRequests=" + incomingRequests +
                 ", outgoingRequests=" + outgoingRequests +
                 ", certifications=" + certifications +

@@ -12,17 +12,14 @@ public class Comment {
     private Integer commentId;
     @Column(name = "comment_text")
     private String commentText;
-    private String location;
-    private String company;
-    private String jobType;
-    private String description;
 
     @OneToOne
     @JoinColumn(name = "user_creator")
     private User userCreator;
 
-    @ManyToMany
-    Set<User> reactedComments;
+    @OneToOne
+    @JoinColumn(name = "post_id")
+    private Post post;
 
     public Comment() {
     }
@@ -43,38 +40,6 @@ public class Comment {
         this.commentText = commentText;
     }
 
-    public String getLocation() {
-        return location;
-    }
-
-    public void setLocation(String location) {
-        this.location = location;
-    }
-
-    public String getCompany() {
-        return company;
-    }
-
-    public void setCompany(String company) {
-        this.company = company;
-    }
-
-    public String getJobType() {
-        return jobType;
-    }
-
-    public void setJobType(String jobType) {
-        this.jobType = jobType;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
-    public void setDescription(String description) {
-        this.description = description;
-    }
-
     public User getUserCreator() {
         return userCreator;
     }
@@ -83,11 +48,11 @@ public class Comment {
         this.userCreator = userCreator;
     }
 
-    public Set<User> getReactedComments() {
-        return reactedComments;
+    public Post getPost() {
+        return post;
     }
 
-    public void setReactedComments(Set<User> reactedComments) {
-        this.reactedComments = reactedComments;
+    public void setPost(Post post) {
+        this.post = post;
     }
 }

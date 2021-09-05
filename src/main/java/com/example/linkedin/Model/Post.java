@@ -1,6 +1,7 @@
 package com.example.linkedin.Model;
 
 import javax.persistence.*;
+import java.util.Set;
 
 @Entity
 @Table(name = "post")
@@ -12,7 +13,6 @@ public class Post {
     @Column(name = "text_content")
     private String textContent;
 
-
     @OneToOne
     @JoinColumn(name = "multimedia_id")
     private Multimedia multimedia;
@@ -20,6 +20,13 @@ public class Post {
     @OneToOne
     @JoinColumn(name = "user_creator")
     private User userCreator;
+
+    @ManyToMany
+    @JoinTable(
+            name = "reacted_posts",
+            joinColumns = @JoinColumn(name = "post_id"),
+            inverseJoinColumns = @JoinColumn(name = "user_id"))
+    Set<User> reactedUsers;
 
     public Post() {
     }
@@ -54,5 +61,17 @@ public class Post {
 
     public void setUserCreator(User userCreator) {
         this.userCreator = userCreator;
+    }
+
+    public Set<User> getReactedUsers() {
+        return reactedUsers;
+    }
+
+    public void setReactedUsers(Set<User> reactedUsers) {
+        this.reactedUsers = reactedUsers;
+    }
+
+    public void insertReaction(User user) {
+        this.reactedUsers.add(user);
     }
 }

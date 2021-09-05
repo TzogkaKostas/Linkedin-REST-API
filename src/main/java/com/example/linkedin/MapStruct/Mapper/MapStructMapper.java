@@ -44,5 +44,8 @@ public interface MapStructMapper {
     Job jobDtoToJob(JobDto jobDto);
     List<JobDto> jobsToJobsDto(List<Job> jobs);
 
+    Post postDtoToPost(PostDto postDto);
+
+    Comment commentDtoToComment(CommentDto commentDto);
 
 }
