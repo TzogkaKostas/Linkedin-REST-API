@@ -1,9 +1,6 @@
 package com.example.linkedin.Service;
 
-import com.example.linkedin.MapStruct.DTO.CertificationDto;
-import com.example.linkedin.MapStruct.DTO.EducationDto;
-import com.example.linkedin.MapStruct.DTO.ExperienceDto;
-import com.example.linkedin.MapStruct.DTO.UserDto;
+import com.example.linkedin.MapStruct.DTO.*;
 import com.example.linkedin.MapStruct.Mapper.MapStructMapper;
 import com.example.linkedin.Model.Certification;
 import com.example.linkedin.Model.Education;

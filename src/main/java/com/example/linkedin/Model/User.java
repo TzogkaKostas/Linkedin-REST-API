@@ -21,7 +21,6 @@ public class User {
     @Column(name = "working_place")
     private Double workingPlace;
 
-
     @ManyToMany
     @JoinTable(
             name = "reacted_comments",
@@ -32,16 +31,23 @@ public class User {
     @ManyToMany
     @JoinTable(
             name = "requests",
-            joinColumns = @JoinColumn(name = "user_from"),
-            inverseJoinColumns = @JoinColumn(name = "user_to"))
+            joinColumns = @JoinColumn(name = "user_to"),
+            inverseJoinColumns = @JoinColumn(name = "user_from"))
     Set<User> incomingRequests;
 
     @ManyToMany
     @JoinTable(
             name = "requests",
-            joinColumns = @JoinColumn(name = "user_to"),
-            inverseJoinColumns = @JoinColumn(name = "user_from"))
+            joinColumns = @JoinColumn(name = "user_from"),
+            inverseJoinColumns = @JoinColumn(name = "user_to"))
     Set<User> outgoingRequests;
+
+    @ManyToMany
+    @JoinTable(
+            name = "connections",
+            joinColumns = @JoinColumn(name = "user_a"),
+            inverseJoinColumns = @JoinColumn(name = "user_b"))
+    Set<User> connections;
 
     @OneToMany(mappedBy="user")
     private Set<Experience> certifications;
@@ -74,6 +80,14 @@ public class User {
 
     public void setExperiences(Set<Experience> experiences) {
         this.experiences = experiences;
+    }
+
+    public Set<User> getConnections() {
+        return connections;
+    }
+
+    public void setConnections(Set<User> connections) {
+        this.connections = connections;
     }
 
     public User() {
@@ -189,12 +203,31 @@ public class User {
         this.incomingRequests = incomingRequests;
     }
 
+    public void insertIncomingRequest(User userFrom) {
+        this.incomingRequests.add(userFrom);
+    }
     public Set<User> getOutgoingRequests() {
         return outgoingRequests;
     }
 
     public void setOutgoingRequests(Set<User> outgoingRequests) {
         this.outgoingRequests = outgoingRequests;
+    }
+
+    public void insertOutgoingRequest(User userTo) {
+        this.outgoingRequests.add(userTo);
+    }
+
+    public void deleteOutgoingRequest(User userTo) {
+        this.outgoingRequests.remove(userTo);
+    }
+
+    public void insertConnection(User user) {
+        this.connections.add(user);
+    }
+
+    public void deleteConnection(User userTo) {
+        this.connections.remove(userTo);
     }
 
     @Override

@@ -33,7 +33,7 @@ public class ChatController {
             return new ResponseEntity<>("userA and userB are required", HttpStatus.BAD_REQUEST);
 
         if (chatServiceImpl.saveChat(chatDto) != 1)
-            return new ResponseEntity<>("userA or userB doesn't exist", HttpStatus.CONFLICT);
+            return new ResponseEntity<>("userA or userB doesn't exist", HttpStatus.NOT_FOUND);
 
         return ResponseEntity.ok("OK");
     }

@@ -6,6 +6,7 @@ import org.mapstruct.*;
 import org.mapstruct.factory.Mappers;
 
 import java.util.List;
+import java.util.Set;
 
 @Mapper(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
 public interface MapStructMapper {
@@ -13,6 +14,8 @@ public interface MapStructMapper {
 
     User userDtoToUser(UserDto userDto);
     UserDto userToUserDto(User user);
+    List<ConnectionUserDto> usersToConnectionUsersDto(Set<User> users);
+    List<ConnectionUserDto> usersToConnectionUsersDto(List<User> users);
     void updateFromUserDto(UserDto userDto, @MappingTarget User user);
 
     Education educationDtoToEducation(EducationDto educationDto);

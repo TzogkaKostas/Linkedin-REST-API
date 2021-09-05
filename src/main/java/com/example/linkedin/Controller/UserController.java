@@ -1,9 +1,6 @@
 package com.example.linkedin.Controller;
 
-import com.example.linkedin.MapStruct.DTO.CertificationDto;
-import com.example.linkedin.MapStruct.DTO.EducationDto;
-import com.example.linkedin.MapStruct.DTO.ExperienceDto;
-import com.example.linkedin.MapStruct.DTO.UserDto;
+import com.example.linkedin.MapStruct.DTO.*;
 import com.example.linkedin.Service.UserServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
