@@ -4,9 +4,14 @@ import com.example.linkedin.MapStruct.DTO.*;
 import com.example.linkedin.Service.UserServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
 import java.util.List;
 import java.util.Optional;
 
@@ -125,6 +130,27 @@ public class UserController {
             return new ResponseEntity<>("user not found", HttpStatus.NOT_FOUND);
 
         return ResponseEntity.ok("OK");
+    }
+
+    @PostMapping(value = "/image")
+    public ResponseEntity<String> saveImage(@RequestParam("imageFile") MultipartFile file)
+            throws IOException {
+        userServiceImpl.saveImage(file);
+
+        return ResponseEntity.ok("OK");
+    }
+
+    @GetMapping(value = "/image/{multimediaId}", produces = MediaType.IMAGE_JPEG_VALUE)
+    public byte[] getMultimedia(@PathVariable Integer multimediaId) throws IOException {
+        String imagePath = userServiceImpl.getMultimedia(multimediaId);
+        if (imagePath == null)
+            return null;
+
+        File file = new File(imagePath);
+
+        System.out.println(file.toPath());
+
+        return Files.readAllBytes(file.toPath());
     }
 
 

@@ -19,15 +19,19 @@ public interface MapStructMapper {
     void updateFromUserDto(UserDto userDto, @MappingTarget User user);
 
     Education educationDtoToEducation(EducationDto educationDto);
+    @Mapping(target = "userId", source = "education.user.userId")
     EducationDto educationToEducationDto(Education education);
     List<EducationDto> educationsToEducationsDto(List<Education> certifications);
     void updateFromEducationDto(EducationDto educationDto, @MappingTarget Education education);
 
     Experience experienceDtoToExperience(ExperienceDto experienceDto);
+    @Mapping(target = "userId", source = "experience.user.userId")
+    ExperienceDto experienceToExperienceDto(Experience experience);
     List<ExperienceDto> experiencesToExperiencesDto(List<Experience> experiences);
     void updateFromExperienceDto(ExperienceDto experienceDto, @MappingTarget Experience experience);
 
     Certification certificationDtoToCertification(CertificationDto certificationDto);
+    @Mapping(target = "userId", source = "certification.user.userId")
     CertificationDto certificationToCertificationDto(Certification certification);
     List<CertificationDto> certificationsToCertificationsDto(List<Certification> certifications);
     void updateFromCertificationDto(CertificationDto certificationDto, @MappingTarget Certification certification);
@@ -47,5 +51,10 @@ public interface MapStructMapper {
     Post postDtoToPost(PostDto postDto);
 
     Comment commentDtoToComment(CommentDto commentDto);
+
+    Multimedia multimediaDtoToMultimedia(MultimediaDto multimediaDto);
+    MultimediaDto multimediaToMultimediaDto(Multimedia multimedia);
+
+
 
 }

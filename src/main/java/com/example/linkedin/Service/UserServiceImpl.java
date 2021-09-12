@@ -2,41 +2,46 @@ package com.example.linkedin.Service;
 
 import com.example.linkedin.MapStruct.DTO.*;
 import com.example.linkedin.MapStruct.Mapper.MapStructMapper;
-import com.example.linkedin.Model.Certification;
-import com.example.linkedin.Model.Education;
-import com.example.linkedin.Model.Experience;
-import com.example.linkedin.Model.User;
-import com.example.linkedin.Repository.CertificationRepository;
-import com.example.linkedin.Repository.EducationRepository;
-import com.example.linkedin.Repository.ExperienceRepository;
-import com.example.linkedin.Repository.UserRepository;
+import com.example.linkedin.Model.*;
+import com.example.linkedin.Repository.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
 import javax.persistence.EntityManager;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
 @Service
 public class UserServiceImpl implements UserService {
+    public static final String IMAGES_DIR = "src/main/resources/images/";
+    public Integer imageIndex = 0;
 
     private final UserRepository userRepository;
     private final EducationRepository educationRepository;
     private final ExperienceRepository experienceRepository;
     private final CertificationRepository certificationRepository;
+    private final MultimediaRepository multimediaRepository;
     private final EntityManager entityManager;
 
     @Autowired
     public UserServiceImpl(UserRepository userRepository, EducationRepository educationRepository,
                            ExperienceRepository experienceRepository, CertificationRepository certificationRepository,
-                           EntityManager entityManager) {
+                           MultimediaRepository multimediaRepository, EntityManager entityManager) {
         this.userRepository = userRepository;
         this.educationRepository = educationRepository;
         this.experienceRepository = experienceRepository;
         this.certificationRepository = certificationRepository;
+        this.multimediaRepository = multimediaRepository;
         this.entityManager = entityManager;
     }
 
@@ -177,6 +182,27 @@ public class UserServiceImpl implements UserService {
         userRepository.save(user.get());
 
         return 1;
+    }
+
+    public void saveImage(MultipartFile file) throws IOException {
+        String fileName = "image" + imageIndex + ".jpg";
+        Path filePath = Paths.get(IMAGES_DIR, fileName);
+        file.transferTo(filePath);
+
+        Multimedia multimedia
+                = MapStructMapper.INSTANCE.multimediaDtoToMultimedia(new MultimediaDto(fileName));
+
+        multimediaRepository.save(multimedia);
+    }
+
+
+    public String getMultimedia(Integer multimediaId) throws FileNotFoundException {
+        Optional<Multimedia> multimedia = multimediaRepository.findById(multimediaId);
+
+        if (!multimedia.isPresent())
+            return "";
+
+        return IMAGES_DIR + multimedia.get().getMultimediaPath();
     }
 
 
