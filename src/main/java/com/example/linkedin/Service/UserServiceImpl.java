@@ -157,6 +157,39 @@ public class UserServiceImpl implements UserService {
         return 1;
     }
 
+    public int deleteEducation(Integer educationId)  {
+        Optional<Education> education = educationRepository.findById(educationId);
+
+        if (!education.isPresent())
+            return -1;
+
+        educationRepository.deleteById(educationId);
+
+        return 1;
+    }
+
+    public int deleteExperience(Integer experienceId)  {
+        Optional<Experience> experience = experienceRepository.findById(experienceId);
+
+        if (!experience.isPresent())
+            return -1;
+
+        experienceRepository.deleteById(experienceId);
+
+        return 1;
+    }
+
+    public int deleteCertification(Integer certificationId) {
+        Optional<Certification> certification = certificationRepository.findById(certificationId);
+
+        if (!certification.isPresent())
+            return -1;
+
+        certificationRepository.deleteById(certificationId);
+
+        return 1;
+    }
+
     public Optional<UserDto> getUser(Integer userId) {
         Optional<User> user = userRepository.findById(userId);
 
@@ -196,7 +229,7 @@ public class UserServiceImpl implements UserService {
     }
 
 
-    public String getMultimedia(Integer multimediaId) throws FileNotFoundException {
+    public String getMultimedia(Integer multimediaId) {
         Optional<Multimedia> multimedia = multimediaRepository.findById(multimediaId);
 
         if (!multimedia.isPresent())

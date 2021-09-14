@@ -116,6 +116,30 @@ public class UserController {
         return ResponseEntity.ok("OK");
     }
 
+    @DeleteMapping(value = "/education/{educationId}")
+    public ResponseEntity<String> deleteEducation(@PathVariable Integer educationId) {
+        if (userServiceImpl.deleteEducation(educationId) != 1)
+            return new ResponseEntity<>("educationId not found", HttpStatus.NOT_FOUND);
+
+        return ResponseEntity.ok("OK");
+    }
+
+    @DeleteMapping(value = "/experience/{experienceId}")
+    public ResponseEntity<String> deleteExperience(@PathVariable Integer experienceId) {
+        if (userServiceImpl.deleteExperience(experienceId) != 1)
+            return new ResponseEntity<>("experienceId not found", HttpStatus.NOT_FOUND);
+
+        return ResponseEntity.ok("OK");
+    }
+
+    @DeleteMapping(value = "/certification/{certificationId}")
+    public ResponseEntity<String> deleteCertification(@PathVariable Integer certificationId) {
+        if (userServiceImpl.deleteEducation(certificationId) != 1)
+            return new ResponseEntity<>("certificationId not found", HttpStatus.NOT_FOUND);
+
+        return ResponseEntity.ok("OK");
+    }
+
     @GetMapping(value = "/{userId}")
     public Optional<UserDto> getUser(@PathVariable Integer userId) {
         return userServiceImpl.getUser(userId);
