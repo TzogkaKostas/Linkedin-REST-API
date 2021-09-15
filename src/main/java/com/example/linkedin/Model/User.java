@@ -19,7 +19,11 @@ public class User {
     @Column(name = "working_position")
     private String workingPosition;
     @Column(name = "working_place")
-    private Double workingPlace;
+    private String workingPlace;
+
+    @OneToOne
+    @JoinColumn(name = "image_id")
+    private Multimedia multimedia;
 
     @ManyToMany
     @JoinTable(
@@ -64,6 +68,14 @@ public class User {
 
     @OneToMany(mappedBy="user")
     private Set<Experience> experiences;
+
+    public Multimedia getMultimedia() {
+        return multimedia;
+    }
+
+    public void setMultimedia(Multimedia multimedia) {
+        this.multimedia = multimedia;
+    }
 
     public Set<Experience> getCertifications() {
         return certifications;
@@ -112,7 +124,7 @@ public class User {
     public User() {
     }
 
-    public User(Integer userId, String username, String password, String name, String surname, String phoneNumber, String workingPosition, Double workingPlace, Set<Post> reactedPosts, Set<User> incomingRequests, Set<User> outgoingRequests, Set<Experience> certifications, Set<Education> education, Set<Experience> experiences) {
+    public User(Integer userId, String username, String password, String name, String surname, String phoneNumber, String workingPosition, String workingPlace, Set<Post> reactedPosts, Set<User> incomingRequests, Set<User> outgoingRequests, Set<Experience> certifications, Set<Education> education, Set<Experience> experiences) {
         this.userId = userId;
         this.username = username;
         this.password = password;
@@ -129,7 +141,7 @@ public class User {
         this.experiences = experiences;
     }
 
-    public User(Integer userId, String username, String password, String name, String surname, String workingPosition, Double workingPlace, Set<Post> reactedPosts, Set<User> incomingRequests, Set<User> outgoingRequests) {
+    public User(Integer userId, String username, String password, String name, String surname, String workingPosition, String workingPlace, Set<Post> reactedPosts, Set<User> incomingRequests, Set<User> outgoingRequests) {
         this.userId = userId;
         this.username = username;
         this.password = password;
@@ -198,11 +210,11 @@ public class User {
         this.workingPosition = workingPosition;
     }
 
-    public Double getWorkingPlace() {
+    public String getWorkingPlace() {
         return workingPlace;
     }
 
-    public void setWorkingPlace(Double workingPlace) {
+    public void setWorkingPlace(String workingPlace) {
         this.workingPlace = workingPlace;
     }
 
@@ -253,16 +265,19 @@ public class User {
     public String toString() {
         return "User{" +
                 "userId=" + userId +
-                ", email='" + username + '\'' +
+                ", username='" + username + '\'' +
                 ", password='" + password + '\'' +
                 ", name='" + name + '\'' +
                 ", surname='" + surname + '\'' +
                 ", phoneNumber='" + phoneNumber + '\'' +
                 ", workingPosition='" + workingPosition + '\'' +
                 ", workingPlace=" + workingPlace +
-                ", reactedComments=" + reactedPosts +
+                ", multimedia=" + multimedia +
+                ", reactedPosts=" + reactedPosts +
                 ", incomingRequests=" + incomingRequests +
                 ", outgoingRequests=" + outgoingRequests +
+                ", connections=" + connections +
+                ", applications=" + applications +
                 ", certifications=" + certifications +
                 ", education=" + education +
                 ", experiences=" + experiences +

@@ -8,7 +8,16 @@ public class UserDto {
     private String surname;
     private String phoneNumber;
     private String workingPosition;
-    private Double workingPlace;
+    private String workingPlace;
+    private Integer imageId;
+
+    public Integer getImageId() {
+        return imageId;
+    }
+
+    public void setImageId(Integer imageId) {
+        this.imageId = imageId;
+    }
 
     public Integer getUserId() {
         return userId;
@@ -66,25 +75,26 @@ public class UserDto {
         this.workingPosition = workingPosition;
     }
 
-    public Double getWorkingPlace() {
+    public String getWorkingPlace() {
         return workingPlace;
     }
 
-    public void setWorkingPlace(Double workingPlace) {
+    public void setWorkingPlace(String workingPlace) {
         this.workingPlace = workingPlace;
     }
 
     @Override
     public String toString() {
         return "UserDto{" +
-                "id=" + userId +
+                "userId=" + userId +
                 ", username='" + username + '\'' +
                 ", password='" + password + '\'' +
                 ", name='" + name + '\'' +
                 ", surname='" + surname + '\'' +
                 ", phoneNumber='" + phoneNumber + '\'' +
                 ", workingPosition='" + workingPosition + '\'' +
-                ", workingPlace=" + workingPlace +
+                ", workingPlace='" + workingPlace + '\'' +
+                ", imageId=" + imageId +
                 '}';
     }
 }

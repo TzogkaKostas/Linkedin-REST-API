@@ -5,7 +5,7 @@ public class ConnectionUserDto {
     private String name;
     private String surname;
     private String workingPosition;
-    private Double workingPlace;
+    private String workingPlace;
 
     public Integer getUserId() {
         return userId;
@@ -39,11 +39,11 @@ public class ConnectionUserDto {
         this.workingPosition = workingPosition;
     }
 
-    public Double getWorkingPlace() {
+    public String getWorkingPlace() {
         return workingPlace;
     }
 
-    public void setWorkingPlace(Double workingPlace) {
+    public void setWorkingPlace(String workingPlace) {
         this.workingPlace = workingPlace;
     }
 }

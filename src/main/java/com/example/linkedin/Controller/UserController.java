@@ -134,7 +134,7 @@ public class UserController {
 
     @DeleteMapping(value = "/certification/{certificationId}")
     public ResponseEntity<String> deleteCertification(@PathVariable Integer certificationId) {
-        if (userServiceImpl.deleteEducation(certificationId) != 1)
+        if (userServiceImpl.deleteCertification(certificationId) != 1)
             return new ResponseEntity<>("certificationId not found", HttpStatus.NOT_FOUND);
 
         return ResponseEntity.ok("OK");
@@ -144,6 +144,14 @@ public class UserController {
     public Optional<UserDto> getUser(@PathVariable Integer userId) {
         return userServiceImpl.getUser(userId);
     }
+
+    @GetMapping(value = {"", "/"})
+    public Optional<UserDto> getUser(@RequestParam("username") String username,
+                                     @RequestParam("password") String password)
+    {
+        return userServiceImpl.getUser(username, password);
+    }
+
 
     @PatchMapping(value = {"", "/"})
     public ResponseEntity<String> updateUser(@RequestBody UserDto userDto) {
@@ -156,12 +164,19 @@ public class UserController {
         return ResponseEntity.ok("OK");
     }
 
-    @PostMapping(value = "/image")
-    public ResponseEntity<String> saveImage(@RequestParam("imageFile") MultipartFile file)
+    @PostMapping(value = "/{userId}/image")
+    public ResponseEntity<String> saveUserImage(@PathVariable("userId") Integer userId,
+                                            @RequestParam("imageFile") MultipartFile file)
             throws IOException {
-        userServiceImpl.saveImage(file);
+        if (userServiceImpl.saveUserImage(userId, file) != 1)
+            return new ResponseEntity<>("user not found", HttpStatus.NOT_FOUND);
 
         return ResponseEntity.ok("OK");
+    }
+
+    @GetMapping(value = "/{userId}/image", produces = MediaType.IMAGE_JPEG_VALUE)
+    public byte[] getUserImage(@PathVariable Integer userId) throws IOException {
+        return userServiceImpl.getUserImage(userId);
     }
 
     @GetMapping(value = "/image/{multimediaId}", produces = MediaType.IMAGE_JPEG_VALUE)
@@ -171,8 +186,6 @@ public class UserController {
             return null;
 
         File file = new File(imagePath);
-
-        System.out.println(file.toPath());
 
         return Files.readAllBytes(file.toPath());
     }

@@ -8,6 +8,10 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
+import javax.swing.text.html.Option;
+
+import java.util.Optional;
+
 import static java.util.Collections.emptyList;
 
 @Service
@@ -21,10 +25,10 @@ public class UserDetailsServiceImpl implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        com.example.linkedin.Model.User applicationUser = userRepository.findByUsername(username);
-        if (applicationUser == null) {
+        Optional<com.example.linkedin.Model.User> applicationUser = userRepository.findByUsername(username);
+        if (!applicationUser.isPresent()) {
             throw new UsernameNotFoundException(username);
         }
-        return new User(applicationUser.getUsername(), applicationUser.getPassword(), emptyList());
+        return new User(applicationUser.get().getUsername(), applicationUser.get().getPassword(), emptyList());
     }
 }

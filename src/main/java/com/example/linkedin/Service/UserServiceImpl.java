@@ -4,17 +4,22 @@ import com.example.linkedin.MapStruct.DTO.*;
 import com.example.linkedin.MapStruct.Mapper.MapStructMapper;
 import com.example.linkedin.Model.*;
 import com.example.linkedin.Repository.*;
+import com.example.linkedin.Security.UserDetailsServiceImpl;
+import com.sun.org.apache.xpath.internal.operations.Mult;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.persistence.EntityManager;
+import javax.swing.text.html.Option;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Collections;
@@ -24,24 +29,26 @@ import java.util.Optional;
 @Service
 public class UserServiceImpl implements UserService {
     public static final String IMAGES_DIR = "src/main/resources/images/";
-    public Integer imageIndex = 0;
 
     private final UserRepository userRepository;
     private final EducationRepository educationRepository;
     private final ExperienceRepository experienceRepository;
     private final CertificationRepository certificationRepository;
     private final MultimediaRepository multimediaRepository;
+    private final UserDetailsServiceImpl userDetailsService;
     private final EntityManager entityManager;
 
     @Autowired
     public UserServiceImpl(UserRepository userRepository, EducationRepository educationRepository,
                            ExperienceRepository experienceRepository, CertificationRepository certificationRepository,
-                           MultimediaRepository multimediaRepository, EntityManager entityManager) {
+                           MultimediaRepository multimediaRepository, UserDetailsServiceImpl userDetailsService,
+                           EntityManager entityManager) {
         this.userRepository = userRepository;
         this.educationRepository = educationRepository;
         this.experienceRepository = experienceRepository;
         this.certificationRepository = certificationRepository;
         this.multimediaRepository = multimediaRepository;
+        this.userDetailsService = userDetailsService;
         this.entityManager = entityManager;
     }
 
@@ -201,6 +208,19 @@ public class UserServiceImpl implements UserService {
         return Optional.of(userDto);
     }
 
+    public Optional<UserDto> getUser(String username, String password) {
+        Optional<User> user = userRepository.findByUsername(username);
+
+        if (!user.isPresent())
+            return Optional.empty();
+
+        if (!passwordEncoder().matches(password, user.get().getPassword()))
+            return Optional.empty();
+
+        UserDto userDto = MapStructMapper.INSTANCE.userToUserDto(user.get());
+        return Optional.of(userDto);
+    }
+
     public int updateUser(UserDto userDto) {
         Optional<User> user = userRepository.findById(userDto.getUserId());
 
@@ -217,17 +237,47 @@ public class UserServiceImpl implements UserService {
         return 1;
     }
 
-    public void saveImage(MultipartFile file) throws IOException {
-        String fileName = "image" + imageIndex + ".jpg";
+    public Integer saveUserImage(Integer userId, MultipartFile file) throws IOException {
+        Optional<User> user = userRepository.findById(userId);
+        if (!user.isPresent())
+            return -1;
+
+        Multimedia multimedia = saveImage(file);
+
+        user.get().setMultimedia(multimedia);
+
+        userRepository.save(user.get());
+
+        return 1;
+    }
+
+    public Multimedia saveImage(MultipartFile file) throws IOException {
+        Multimedia multimedia = multimediaRepository.save(new Multimedia());
+
+        String fileName = "image" + multimedia.getMultimediaId() + ".jpg";
         Path filePath = Paths.get(IMAGES_DIR, fileName);
         file.transferTo(filePath);
 
-        Multimedia multimedia
-                = MapStructMapper.INSTANCE.multimediaDtoToMultimedia(new MultimediaDto(fileName));
+        multimedia.setMultimediaPath(fileName);
 
-        multimediaRepository.save(multimedia);
+        return multimediaRepository.save(multimedia);
     }
 
+    public byte[] getUserImage(Integer userId) throws IOException {
+        Optional<User> user = userRepository.findById(userId);
+
+        if (!user.isPresent())
+            return null;
+
+        Optional<Multimedia> multimedia = multimediaRepository.findById(user.get().getMultimedia().getMultimediaId());
+
+        if (!multimedia.isPresent())
+            return null;
+
+        File file = new File(IMAGES_DIR + multimedia.get().getMultimediaPath());
+
+        return Files.readAllBytes(file.toPath());
+    }
 
     public String getMultimedia(Integer multimediaId) {
         Optional<Multimedia> multimedia = multimediaRepository.findById(multimediaId);
