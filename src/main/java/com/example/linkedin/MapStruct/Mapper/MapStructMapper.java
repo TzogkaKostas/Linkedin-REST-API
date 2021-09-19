@@ -14,6 +14,8 @@ public interface MapStructMapper {
 
     User userDtoToUser(UserDto userDto);
     UserDto userToUserDto(User user);
+    @Mapping(target = "imageId", source = "user.multimedia.multimediaId")
+    ConnectionUserDto userToConnectionUserDto(User user);
     List<ConnectionUserDto> usersToConnectionUsersDto(Set<User> users);
     List<ConnectionUserDto> usersToConnectionUsersDto(List<User> users);
     void updateFromUserDto(UserDto userDto, @MappingTarget User user);

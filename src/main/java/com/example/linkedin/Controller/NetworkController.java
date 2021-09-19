@@ -65,6 +65,19 @@ public class NetworkController {
         return ResponseEntity.ok("OK");
     }
 
+    @GetMapping(value = "/connection")
+    public ResponseEntity<Boolean> getConnection(@RequestParam String userIdA,
+                                                 @RequestParam String userIdB) {
+        if (userIdA == null || userIdB == null)
+            return new ResponseEntity<>(false, HttpStatus.BAD_REQUEST);
+
+        if (!networkServiceImpl.getConnection(Integer.parseInt(userIdA), Integer.parseInt(userIdB)))
+            return new ResponseEntity<>(false, HttpStatus.NOT_FOUND);
+
+        return ResponseEntity.ok(true);
+    }
+
+
     @DeleteMapping(value = "/connection")
     public ResponseEntity<String> deleteConnection(@RequestBody ConnectionDto connectionDto) {
         if (connectionDto.getUserA() == null || connectionDto.getUserB() == null)
@@ -76,7 +89,7 @@ public class NetworkController {
         return ResponseEntity.ok("OK");
     }
 
-    @GetMapping(value = "users")
+    @GetMapping(value = "/users")
     public List<ConnectionUserDto> getUsers(@RequestParam String query) {
         return networkServiceImpl.getUsers(query);
     }

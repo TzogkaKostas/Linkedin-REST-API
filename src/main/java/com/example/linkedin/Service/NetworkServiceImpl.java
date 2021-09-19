@@ -87,6 +87,25 @@ public class NetworkServiceImpl implements NetworkService {
         return 1;
     }
 
+    public boolean getConnection(Integer userIdA, Integer userIdB) {
+        System.out.println(userIdA);
+        System.out.println(userIdB);
+
+        Optional<User> userA = userRepository.findById(userIdA);
+        if (!userA.isPresent())
+            return false;
+
+        Optional<User> userB = userRepository.findById(userIdB);
+        if (!userB.isPresent())
+            return false;
+
+        for (User user : userA.get().getConnections())
+            if (user.getUserId().equals(userIdB))
+                return true;
+
+        return false;
+    }
+
     public int deleteConnection(ConnectionDto connectionDto) {
         Optional<User> userFrom = userRepository.findById(connectionDto.getUserA());
         if (!userFrom.isPresent())
@@ -104,7 +123,7 @@ public class NetworkServiceImpl implements NetworkService {
 
     public List<ConnectionUserDto> getUsers(String query) {
         System.out.println(query);
-        List<User> users = userRepository.findByNameContainingOrSurnameContaining(query, query);
+        List<User> users = userRepository.findUsers(query);
 
         if (users.isEmpty())
             return Collections.emptyList();

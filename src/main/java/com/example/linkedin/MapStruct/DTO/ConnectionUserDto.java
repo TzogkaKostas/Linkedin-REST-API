@@ -6,6 +6,7 @@ public class ConnectionUserDto {
     private String surname;
     private String workingPosition;
     private String workingPlace;
+    private String imageId;
 
     public Integer getUserId() {
         return userId;
@@ -45,5 +46,13 @@ public class ConnectionUserDto {
 
     public void setWorkingPlace(String workingPlace) {
         this.workingPlace = workingPlace;
+    }
+
+    public String getImageId() {
+        return imageId;
+    }
+
+    public void setImageId(String imageId) {
+        this.imageId = imageId;
     }
 }

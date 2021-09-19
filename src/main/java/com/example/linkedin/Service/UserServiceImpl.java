@@ -269,7 +269,10 @@ public class UserServiceImpl implements UserService {
         if (!user.isPresent())
             return null;
 
-        Optional<Multimedia> multimedia = multimediaRepository.findById(user.get().getMultimedia().getMultimediaId());
+        if (user.get().getMultimedia() == null )
+            return null;
+
+            Optional<Multimedia> multimedia = multimediaRepository.findById(user.get().getMultimedia().getMultimediaId());
 
         if (!multimedia.isPresent())
             return null;
