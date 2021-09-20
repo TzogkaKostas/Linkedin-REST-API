@@ -31,6 +31,11 @@ public class PostController {
         return ResponseEntity.ok("OK");
     }
 
+    @GetMapping(value = "/{userId}")
+    public List<PostDto> getPosts(@PathVariable Integer userId) {
+        return postServiceImpl.getPosts(userId);
+    }
+
     @PostMapping(value = "/comment")
     public ResponseEntity<String> saveComment(@RequestBody CommentDto commentDto) {
         if (commentDto.getUserIdCreator() == null || commentDto.getPostId() == null)

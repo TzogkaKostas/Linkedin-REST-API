@@ -51,6 +51,9 @@ public interface MapStructMapper {
     List<JobDto> jobsToJobsDto(List<Job> jobs);
 
     Post postDtoToPost(PostDto postDto);
+    @Mapping(target = "userIdCreator", source = "post.userCreator.userId")
+    PostDto postToPostDto(Post post);
+    List<PostDto> postsToPostsDto(List<Post> posts);
 
     Comment commentDtoToComment(CommentDto commentDto);
 

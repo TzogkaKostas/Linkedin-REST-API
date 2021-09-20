@@ -36,9 +36,19 @@ public class JobServiceImpl implements JobService {
         if (!user.isPresent())
             return Collections.emptyList();
 
-        System.out.println(user.get().getConnections());
-
         List<Job> jobs = jobRepository.findAllByUserCreatorIn(user.get().getConnections());
+
+        // TODO: Add connected jobs with matrix multiplication
+
+        return MapStructMapper.INSTANCE.jobsToJobsDto(jobs);
+    }
+
+    public List<JobDto> getJobsByCreator(Integer userId) {
+        Optional<User> user = userRepository.findById(userId);
+        if (!user.isPresent())
+            return Collections.emptyList();
+
+        List<Job> jobs = jobRepository.findAllByUserCreator(user.get());
 
         return MapStructMapper.INSTANCE.jobsToJobsDto(jobs);
     }

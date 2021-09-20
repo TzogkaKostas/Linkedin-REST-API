@@ -6,6 +6,7 @@ import com.example.linkedin.MapStruct.DTO.ConnectionUserDto;
 import com.example.linkedin.MapStruct.DTO.JobDto;
 import com.example.linkedin.Service.JobServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -27,6 +28,11 @@ public class JobController {
     @GetMapping(value = "/{userId}")
     public List<JobDto> getJobs(@PathVariable Integer userId) {
         return jobServiceImpl.getJobs(userId);
+    }
+
+    @GetMapping(value = {"/", ""})
+    public List<JobDto> getJobsByCreator(@RequestParam String userCreator) {
+        return jobServiceImpl.getJobsByCreator(Integer.parseInt(userCreator));
     }
 
     @PostMapping(value = {"", "/"})
