@@ -46,6 +46,8 @@ public class PostServiceImpl implements ChatService {
         if (!user.isPresent())
             return Collections.emptyList();
 
+        user.get().getConnections().add(user.get());
+
         List<Post> posts = postRepository.findAllByUserCreatorIn(user.get().getConnections());
 
         // TODO: Add posts that connected users reacted
