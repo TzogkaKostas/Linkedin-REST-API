@@ -9,6 +9,14 @@ public class RequestDto {
         this.userTo = userTo;
     }
 
+    @Override
+    public String toString() {
+        return "RequestDto{" +
+                "userFrom=" + userFrom +
+                ", userTo=" + userTo +
+                '}';
+    }
+
     public Integer getUserFrom() {
         return userFrom;
     }

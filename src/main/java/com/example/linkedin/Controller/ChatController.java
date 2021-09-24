@@ -1,9 +1,11 @@
 package com.example.linkedin.Controller;
 
 import com.example.linkedin.MapStruct.DTO.ChatDto;
+import com.example.linkedin.MapStruct.DTO.ConnectionUserDto;
 import com.example.linkedin.MapStruct.DTO.MessageDto;
 import com.example.linkedin.Service.ChatServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -43,15 +45,25 @@ public class ChatController {
         return chatServiceImpl.getMessages(chatId);
     }
 
+    @GetMapping(value = "/messages/{userIdA}/{userIdB}")
+    public List<MessageDto> getUserMessages(@PathVariable Integer userIdA, @PathVariable Integer userIdB) {
+        return chatServiceImpl.getUserMessages(userIdA, userIdB);
+    }
+
     @PostMapping(value = "/message")
     public ResponseEntity<String> saveMessage(@RequestBody MessageDto messageDto) {
-        if (messageDto.getChatId() == null || messageDto.getUserIdReceiver() == null
+        if (messageDto.getUserIdReceiver() == null
             || messageDto.getUserIdSender() == null)
             return new ResponseEntity<>("userSender, userReceiver and chatId are required", HttpStatus.BAD_REQUEST);
 
         chatServiceImpl.saveMessage(messageDto);
 
         return ResponseEntity.ok("OK");
+    }
+
+    @GetMapping(value = "/users/{userId}")
+    public List<ConnectionUserDto> getChatUsers(@PathVariable Integer userId) {
+        return chatServiceImpl.getChatUsers(userId);
     }
 
 }

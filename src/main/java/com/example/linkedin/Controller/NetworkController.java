@@ -38,8 +38,9 @@ public class NetworkController {
         return ResponseEntity.ok("OK");
     }
 
-    @DeleteMapping(value = "/request")
+    @PostMapping(value = "/incoming_request")
     public ResponseEntity<String> deleteRequest(@RequestBody RequestDto requestDto) {
+        System.out.println(requestDto);
         if (requestDto.getUserFrom() == null || requestDto.getUserTo() == null)
             return new ResponseEntity<>("userFrom and userTo are required", HttpStatus.BAD_REQUEST);
 

@@ -253,6 +253,10 @@ public class User {
         this.outgoingRequests.remove(userTo);
     }
 
+    public void deleteIncomingRequest(User userTo) {
+        this.outgoingRequests.remove(userTo);
+    }
+
     public void insertConnection(User user) {
         this.connections.add(user);
     }

@@ -8,4 +8,5 @@ import java.util.List;
 
 public interface ChatRepository extends CrudRepository<Chat, Integer> {
     List<Chat> findByUserAOrUserB(User userA, User userB);
+    Chat findByUserAAndUserB(User userA, User userB);
 }

@@ -46,6 +46,9 @@ public interface MapStructMapper {
     List<ChatDto> chatsToChatsDto(List<Chat> chats);
 
     Message messageDtoToMessage(MessageDto messageDto);
+    @Mapping(target = "userIdSender", source = "message.userSender.userId")
+    @Mapping(target = "userIdReceiver", source = "message.userReceiver.userId")
+    MessageDto messageToMessageDto(Message message);
     List<MessageDto> messagesToMessagesDto(List<Message> messages);
 
     Job jobDtoToJob(JobDto jobDto);

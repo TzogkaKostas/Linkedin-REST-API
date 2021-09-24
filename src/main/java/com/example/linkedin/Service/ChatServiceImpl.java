@@ -1,6 +1,7 @@
 package com.example.linkedin.Service;
 
 import com.example.linkedin.MapStruct.DTO.ChatDto;
+import com.example.linkedin.MapStruct.DTO.ConnectionUserDto;
 import com.example.linkedin.MapStruct.DTO.MessageDto;
 import com.example.linkedin.MapStruct.Mapper.MapStructMapper;
 import com.example.linkedin.Model.Chat;
@@ -14,9 +15,7 @@ import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
 import java.sql.Timestamp;
-import java.util.Collections;
-import java.util.Date;
-import java.util.List;
+import java.util.*;
 
 @Service
 public class ChatServiceImpl implements ChatService {
@@ -56,7 +55,12 @@ public class ChatServiceImpl implements ChatService {
         User userB = entityManager.getReference(User.class, chatDto.getUserIdB());
         chat.setUserB(userB);
 
-        chatRepository.save(chat);
+        Chat searchChat = chatRepository.findByUserAAndUserB(userA, userB);
+        if (searchChat == null)
+            searchChat = chatRepository.findByUserAAndUserB(userB, userA);
+
+        if (searchChat == null)
+            chatRepository.save(chat);
 
         return 1;
     }
@@ -69,20 +73,59 @@ public class ChatServiceImpl implements ChatService {
         return MapStructMapper.INSTANCE.messagesToMessagesDto(messages);
     }
 
+    public List<MessageDto> getUserMessages(Integer userIdA, Integer userIdB) {
+        User userA = entityManager.getReference(User.class, userIdA);
+        User userB = entityManager.getReference(User.class, userIdB);
+
+        Chat chat = chatRepository.findByUserAAndUserB(userA, userB);
+        if (chat == null)
+            chat = chatRepository.findByUserAAndUserB(userB, userA);
+
+
+        List<Message> messages = messageRepository.findByChatChatIdOrderByCreateTime(chat.getChatId());
+        if (messages.isEmpty())
+            return Collections.emptyList();
+
+        return MapStructMapper.INSTANCE.messagesToMessagesDto(messages);
+    }
+
     public int saveMessage(MessageDto messageDto) {
         Message message = MapStructMapper.INSTANCE.messageDtoToMessage(messageDto);
 
-        Chat chat = entityManager.getReference(Chat.class, messageDto.getChatId());
-        message.setChat(chat);
         User userSender = entityManager.getReference(User.class, messageDto.getUserIdSender());
         message.setUserSender(userSender);
         User userReceiver = entityManager.getReference(User.class, messageDto.getUserIdReceiver());
         message.setUserReceiver(userReceiver);
         message.setCreateTime(getTimeStamp());
 
+        Chat chat = chatRepository.findByUserAAndUserB(userSender, userReceiver);
+        if (chat == null)
+            chat = chatRepository.findByUserAAndUserB(userReceiver, userSender);
+
+        message.setChat(chat);
+
         messageRepository.save(message);
 
         return 1;
+    }
+
+    public List<ConnectionUserDto> getChatUsers(Integer userId) {
+        User user = entityManager.getReference(User.class, userId);
+        List<Chat> chats = chatRepository.findByUserAOrUserB(user, user);
+        if (chats.isEmpty())
+            return Collections.emptyList();
+
+        List<ConnectionUserDto> connectionUserDtos = new ArrayList<>();
+
+        for (Chat chat : chats) {
+            if (userId.equals(chat.getUserA().getUserId()))
+                connectionUserDtos.add(MapStructMapper.INSTANCE.userToConnectionUserDto(chat.getUserB()));
+            else
+                connectionUserDtos.add(MapStructMapper.INSTANCE.userToConnectionUserDto(chat.getUserA()));
+
+        }
+
+        return connectionUserDtos;
     }
 
     private String getTimeStamp() {
