@@ -13,6 +13,7 @@ public interface MapStructMapper {
     MapStructMapper INSTANCE = Mappers.getMapper( MapStructMapper.class );
 
     User userDtoToUser(UserDto userDto);
+    @Mapping(target = "imageId", source = "user.multimedia.multimediaId")
     UserDto userToUserDto(User user);
     @Mapping(target = "imageId", source = "user.multimedia.multimediaId")
     ConnectionUserDto userToConnectionUserDto(User user);
