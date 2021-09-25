@@ -76,6 +76,16 @@ public class PostServiceImpl implements ChatService {
         return MapStructMapper.INSTANCE.usersToConnectionUsersDto(post.get().getReactedUsers());
     }
 
+    public List<CommentDto> getComments(Integer postId) {
+        Post post = entityManager.getReference(Post.class, postId);
+
+        List<Comment> comments = commentRepository.findAllByPost(post);
+        if (comments.isEmpty())
+            return Collections.emptyList();
+
+        return MapStructMapper.INSTANCE.commentsToCommentDto(comments);
+    }
+
     public int saveReaction(ReactionDto reactionDto) {
         Optional<User> user = userRepository.findById(reactionDto.getUserId());
         if (!user.isPresent())

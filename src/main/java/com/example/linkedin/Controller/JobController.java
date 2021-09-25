@@ -5,6 +5,7 @@ import com.example.linkedin.MapStruct.DTO.ChatDto;
 import com.example.linkedin.MapStruct.DTO.ConnectionUserDto;
 import com.example.linkedin.MapStruct.DTO.JobDto;
 import com.example.linkedin.Service.JobServiceImpl;
+import org.apache.mahout.cf.taste.common.TasteException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.http.HttpStatus;
@@ -26,7 +27,7 @@ public class JobController {
     }
 
     @GetMapping(value = "/{userId}")
-    public List<JobDto> getJobs(@PathVariable Integer userId) {
+    public List<JobDto> getJobs(@PathVariable Integer userId) throws TasteException {
         return jobServiceImpl.getJobs(userId);
     }
 

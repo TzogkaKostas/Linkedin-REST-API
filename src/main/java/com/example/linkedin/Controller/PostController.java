@@ -1,6 +1,7 @@
 package com.example.linkedin.Controller;
 
 import com.example.linkedin.MapStruct.DTO.*;
+import com.example.linkedin.Model.Comment;
 import com.example.linkedin.Service.PostServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -46,9 +47,14 @@ public class PostController {
         return ResponseEntity.ok("OK");
     }
 
-    @GetMapping(value = "/{postId}/reaction")
+    @GetMapping(value = "/{postId}/reactions")
     public List<ConnectionUserDto> getReactions(@PathVariable Integer postId) {
         return postServiceImpl.getReactions(postId);
+    }
+
+    @GetMapping(value = "/{postId}/comments")
+    public List<CommentDto> getComments(@PathVariable Integer postId) {
+        return postServiceImpl.getComments(postId);
     }
 
     @PostMapping(value = "/reaction")

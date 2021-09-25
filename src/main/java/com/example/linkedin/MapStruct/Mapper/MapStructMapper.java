@@ -60,6 +60,10 @@ public interface MapStructMapper {
     List<PostDto> postsToPostsDto(List<Post> posts);
 
     Comment commentDtoToComment(CommentDto commentDto);
+    @Mapping(target = "userIdCreator", source = "comment.userCreator.userId")
+    @Mapping(target = "postId", source = "comment.post.postId")
+    CommentDto commentDtoToComment(Comment comment);
+    List<CommentDto> commentsToCommentDto(List<Comment> comments);
 
     Multimedia multimediaDtoToMultimedia(MultimediaDto multimediaDto);
     MultimediaDto multimediaToMultimediaDto(Multimedia multimedia);

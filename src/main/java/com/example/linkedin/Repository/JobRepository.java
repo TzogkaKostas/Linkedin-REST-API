@@ -10,5 +10,6 @@ import java.util.Set;
 public interface JobRepository extends CrudRepository<Job, Integer> {
     List<Job> findAllByUserCreatorIn(Set<User> users);
     List<Job> findAllByUserCreator(User user);
+    List<Job> findAll();
 
 }
